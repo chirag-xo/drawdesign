@@ -5,6 +5,7 @@ import RevealStagger from '@/components/animations/RevealStagger';
 import OurJourney from '@/components/about/OurJourney';
 import SupportingTeam from '@/components/about/SupportingTeam';
 import FounderSection from '@/components/about/FounderSection';
+import TeamPhotoSection from '@/components/about/TeamPhotoSection';
 import LottiePlayer from '@/components/about/LottiePlayer';
 import styles from './about.module.css';
 import ImpactSection from '@/components/about/ImpactSection';
@@ -73,6 +74,9 @@ export default function AboutPage() {
           </RevealStagger>
         </div>
       </div>
+
+      {/* Team Group Photo */}
+      <TeamPhotoSection />
 
       {/* Founders */}
       <FounderSection />

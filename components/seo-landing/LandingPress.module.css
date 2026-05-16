@@ -1,0 +1,122 @@
+.section {
+  padding: clamp(60px, 8vw, 100px) 0;
+  background: var(--color-background);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--gutter, 5vw);
+}
+
+.header {
+  margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px) 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.4s ease;
+  position: relative;
+}
+
+.row:hover {
+  background: rgba(0,0,0,0.02);
+}
+
+.meta {
+  flex: 0 0 280px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.articleTitle {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+}
+
+.arrow {
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24px;
+}
+
+.row:hover .articleTitle {
+  transform: translateX(16px);
+}
+
+.row:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 32px 16px;
+  }
+  
+  .row:hover {
+    background: transparent;
+  }
+
+  .row:hover .articleTitle {
+    transform: translateX(0);
+  }
+
+  .meta {
+    flex: none;
+    font-size: 10px;
+  }
+
+  .articleTitle {
+    font-size: 24px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

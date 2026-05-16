@@ -1,0 +1,229 @@
+/* ── Hero: 55/45 split ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* No min-height on mobile — image uses aspect-ratio, form flows freely */
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    flex-direction: row;
+    align-items: flex-start; /* critical: let each column grow independently */
+  }
+}
+
+/* ── Image Panel (55%) — sticky on desktop ── */
+.imagePanel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+}
+
+@media (min-width: 1024px) {
+  .imagePanel {
+    width: 55%;
+    flex-shrink: 0;
+    aspect-ratio: unset;
+    height: 100vh;          /* fixed height so sticky works */
+    position: sticky;
+    top: 0;
+    align-self: flex-start; /* stay at top as form scrolls past */
+  }
+}
+
+/* ── Image Slides (crossfade stack) ── */
+.imageSlide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s ease-in-out;
+}
+
+.slideHidden {
+  opacity: 0;
+  z-index: 0;
+}
+
+.slideLeaving {
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.7s ease-in-out;
+}
+
+.slideEntering {
+  opacity: 0;
+  z-index: 2;
+}
+
+.slideActive {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Subtle slow Ken-Burns zoom on active slide */
+.slideActive img {
+  animation: kenBurns 8s ease-in-out forwards;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* ── Gradient overlay for text readability ── */
+.imageGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.75) 0%,
+    rgba(10, 10, 10, 0.2) 50%,
+    transparent 100%
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── Overlay text (H1 for SEO) ── */
+.imageOverlayText {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  padding: clamp(32px, 5vw, 64px);
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.overlayHeading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-tight);
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.overlaySubtitle {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: var(--leading-body);
+  color: rgba(255, 255, 255, 0.6);
+  max-width: 400px;
+}
+
+/* ── Slide Indicators ── */
+.indicators {
+  position: absolute;
+  bottom: clamp(24px, 4vw, 40px);
+  right: clamp(24px, 4vw, 40px);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out);
+  padding: 0;
+}
+
+.dotActive {
+  width: 22px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Form Panel (45%) — naturally tall, no height cap ── */
+.formPanel {
+  width: 100%;
+  background: var(--color-bg-white);
+  display: flex;
+  align-items: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .formPanel {
+    width: 45%;
+    /* No height, no overflow-y — form grows freely */
+  }
+}
+
+.formInner {
+  width: 100%;
+  padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 64px);
+}
+
+/* ── Form panel header (eyebrow + heading + subtitle) ── */
+.formEyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.formHeading {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  line-height: var(--leading-title);
+  margin-bottom: 8px;
+}
+
+.formSubtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  line-height: var(--leading-body);
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* ── Tablet ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .imagePanel {
+    aspect-ratio: 16 / 9;
+  }
+
+  .formInner {
+    padding: 40px 36px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .imagePanel {
+    aspect-ratio: 4 / 3;
+    min-height: 280px;
+  }
+
+  .overlayHeading {
+    font-size: clamp(28px, 8vw, 44px);
+  }
+
+  .indicators {
+    bottom: 16px;
+    right: 16px;
+  }
+}

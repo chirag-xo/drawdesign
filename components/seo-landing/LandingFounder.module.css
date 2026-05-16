@@ -1,0 +1,180 @@
+.section {
+  width: 100%;
+  background-color: var(--color-bg-white);
+  overflow: hidden;
+}
+
+/* ── Bio Panel ─── */
+.bioBand {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(72px, 10vw, 130px) 4%;
+  gap: 60px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .bioBand {
+    flex-direction: row;
+    align-items: center;
+    gap: 100px;
+  }
+}
+
+/* Photo */
+.photoCol {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 3/4;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .photoCol {
+    width: 38%;
+    max-width: none;
+    aspect-ratio: 3/4;
+  }
+}
+
+.photoInner {
+  position: absolute;
+  inset: 0;
+}
+
+/* Text */
+.textCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  margin: 0;
+  margin-bottom: 8px;
+}
+
+.role {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+
+.tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  border-left: 2px solid rgba(0,0,0,0.12);
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* Inline credentials */
+.credBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.badge {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 6px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── Credentials Strip (dark band) ─── */
+.credBand {
+  background: #0D0D0D;
+  width: 100%;
+  padding: clamp(60px, 8vw, 100px) 4%;
+}
+
+.credInner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 40px;
+}
+
+@media (min-width: 768px) {
+  .credInner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .credInner {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+  }
+}
+
+.credItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: 24px;
+}
+
+.credItem:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.credNum {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.credLabel {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}

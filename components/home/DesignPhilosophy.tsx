@@ -55,7 +55,7 @@ export default function DesignPhilosophy() {
           aria-level={2}
         >
           <div className={styles.quote}>
-            <span className={styles.staticPart}>We shape spaces that feel </span>
+            <span className={styles.staticPart}>We draw spaces that feel </span>
             <TypingAnimation
               words={[...WORDS]}
               className={styles.dynamicWord}
@@ -74,7 +74,7 @@ export default function DesignPhilosophy() {
         {/* Attribution */}
         <div ref={attrRef} className={styles.attribution}>
           <span className={styles.attributionName}>Bhanu Kharbanda</span>
-          <span className={styles.attributionRole}>Co-Founder · Principal Architect</span>
+          <span className={styles.attributionRole}>Founder · Principal Architect</span>
         </div>
 
       </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
+import NavbarConditional from '@/components/layout/NavbarConditional';
+import FooterConditional from '@/components/layout/FooterConditional';
 
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
 import '@/styles/globals.css';
@@ -36,9 +36,9 @@ export default function RootLayout({
       <body>
         <SmoothScrollProvider>
 
-          <Navbar />
+          <NavbarConditional />
           <main>{children}</main>
-          <Footer />
+          <FooterConditional />
         </SmoothScrollProvider>
       </body>
     </html>

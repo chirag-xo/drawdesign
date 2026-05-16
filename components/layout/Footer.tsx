@@ -208,7 +208,7 @@ export default function Footer() {
 
         <div className={styles.barBottom}>
           <p className={styles.copyright}>© {new Date().getFullYear()} DRAW Studio. All rights reserved.</p>
-          <p className={styles.hours}>Monday–Friday · 9am–6pm IST</p>
+          <p className={styles.hours}>Designed &amp; Developed by -&nbsp;</p>
         </div>
       </div>
     </footer>

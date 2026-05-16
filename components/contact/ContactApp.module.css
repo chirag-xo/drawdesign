@@ -519,8 +519,6 @@
 .stickyImageWrap {
   position: sticky;
   top: 120px;
-  border-radius: 12px;
-  overflow: hidden;
   will-change: transform;
 }
 
@@ -530,17 +528,30 @@
   object-fit: cover;
 }
 
-.imageOverlayX {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to left, rgba(10,10,10,0.05), transparent 60%);
-  pointer-events: none;
-}
-.imageOverlayY {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10,10,10,0.1) 0%, transparent 40%);
-  pointer-events: none;
+
+/* Desktop only — sketch opacity + smooth top/bottom fade */
+@media (min-width: 1024px) {
+  .stickyImageWrap {
+    /* Fade in at top (first 12%), full opacity in middle, fade out at bottom (last 12%) */
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+
+  .stickyImage {
+    opacity: 0.7;
+  }
 }
 
 /* ── Tablet Overrides (768px–1024px) ─────────────────── */

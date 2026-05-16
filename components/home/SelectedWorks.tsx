@@ -25,7 +25,7 @@ const inactiveCount = totalProjects - 1;
 const inactiveRem = inactiveCount * 4.5; // Each inactive card is 4.5rem
 const gapsPx = inactiveCount * 8; // Each gap is 8px
 
-export default function SelectedWorks() {
+export default function SelectedWorks({ heading = 'Selected Works' }: { heading?: string }) {
   const [activeDesktop, setActiveDesktop] = useState<number>(0);
   const [activeMobile, setActiveMobile] = useState<number>(0);
   const transitionRef = useRef<ProjectTransitionRef>(null);
@@ -79,15 +79,15 @@ export default function SelectedWorks() {
             lineHeight: 1.1,
           }}
         >
-          Selected Works
+          {heading}
         </AnimatedHeading>
       </div>
 
       {/* DESKTOP GALLERY */}
       <div className={styles.desktopOnly}>
         <motion.div
-          initial={{ opacity: 0, y: 24, filter: 'blur(10px)', scale: 1.02 }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
+          initial={{ opacity: 0, y: 24, scale: 1.02 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           style={{
@@ -249,8 +249,8 @@ export default function SelectedWorks() {
           {selectedProjects.map((project, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 24, filter: 'blur(4px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               style={{ width: '100%' }}

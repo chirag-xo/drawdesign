@@ -118,11 +118,11 @@
 
 .attributionName {
   font-family: var(--font-ui);
-  font-size: clamp(10px, 1.1vw, 12px);
+  font-size: clamp(16px, 2vw, 24px);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-text-primary);
-  opacity: 0.7;
+  opacity: 1;
 }
 
 .attributionRole {
@@ -155,7 +155,7 @@
 
   /* Bigger attribution text */
   .attributionName {
-    font-size: 12px;
+    font-size: 20px;
     letter-spacing: 0.18em;
   }
 
