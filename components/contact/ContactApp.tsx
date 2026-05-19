@@ -366,7 +366,7 @@ export default function ContactApp() {
           <div className={styles.imageCol}>
             <div ref={imageRef} className={styles.stickyImageWrap}>
               <img
-                src="/sketches/contact - Edited.png"
+                src="/sketches/letstalk.png"
                 alt="Architecture presentation"
                 className={styles.stickyImage}
               />
