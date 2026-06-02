@@ -11,16 +11,15 @@ import styles from './HeroSection.module.css';
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const IMAGES = [
-  '/images/projects/DSC06981.jpg',
-  '/images/projects/DSC07329.jpg',
-  '/images/projects/House%206.jpg',
-  '/images/projects/TGP03936-HDR-1.jpg',
-  '/images/projects/DSC07337.jpg',
-  '/images/projects/DSC07091.jpg',
-  '/images/projects/TONY%20_%20GUY%20AGRA%20(20).jpg',
-  '/images/projects/Malani%20Marble%20(40).jpg',
-  '/images/projects/Copy%20of%20TGP04029-HDR-1.jpg',
-  '/images/projects/tng-1%20-%20Edited.jpg',
+  '/images/HeroSection/1.jpg',
+  '/images/HeroSection/2.jpg',
+  '/images/HeroSection/3.jpg',
+  '/images/HeroSection/4.jpg',
+  '/images/HeroSection/5.jpg',
+  '/images/HeroSection/6.png',
+  '/images/HeroSection/7.jpg',
+
+
 ];
 
 export default function HeroSection() {
