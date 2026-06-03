@@ -7,19 +7,19 @@ import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import styles from './Moodboard.module.css';
 
 const images = [
-  '/images/projects/DSC06981.jpg',
-  '/images/moodboard/1.png',
-  '/images/projects/House%206.jpg',
-  '/images/projects/DSC07337.jpg',
   '/images/moodboard/8.png',
-  '/images/projects/DSC07091.jpg',
-  '/images/projects/TONY%20_%20GUY%20AGRA%20(20).jpg',
   '/images/moodboard/3.png',
-  '/images/projects/TGP03823-HDR-1.jpg',
-  '/images/projects/tng-1%20-%20Edited.jpg',
-  '/images/moodboard/6.png',
-  '/images/moodboard/3.png',
-  '/images/projects/DSC06981.jpg',
+  '/images/moodboard/12.jpg',
+  '/images/moodboard/12.jpg',
+  '/images/moodboard/11.jpg',
+  '/images/moodboard/1.png',
+  '/images/moodboard/9.png',
+  '/images/moodboard/10.jpg',
+  '/images/moodboard/14.jpg',
+  '/images/moodboard/7.png',
+  '/images/moodboard/13.jpg',
+  '/images/moodboard/1.png',
+  '/images/moodboard/5.png',
 ];
 
 const containerVariants: Variants = {
@@ -63,7 +63,7 @@ export default function Moodboard() {
   });
 
   const { height } = dimension;
-  const y  = useTransform(scrollYProgress, [0, 1], [0, height * 2]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, height * 2]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, height * 3.3]);
   const y3 = useTransform(scrollYProgress, [0, 1], [0, height * 1.25]);
   const y4 = useTransform(scrollYProgress, [0, 1], [0, height * 3]);
