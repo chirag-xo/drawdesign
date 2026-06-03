@@ -20,7 +20,7 @@ export const projects: Project[] = [
     tagline: "A harmonious blend of nature-inspired design and contemporary luxury.",
     location: "Gurgaon",
     year: "2024",
-    img: "/images/projects/DSC06981.jpg",
+    img: "/images/HeroSection/3.jpg",
     category: "Residential",
     area: "4,200 sq ft",
     description:
@@ -30,8 +30,8 @@ export const projects: Project[] = [
     solution:
       "We opened up the floor plan to create seamless transitions between living areas, introduced floor-to-ceiling windows framed in blackened steel, and layered natural materials — travertine, walnut, and hand-troweled plaster — to evoke organic warmth throughout.",
     gallery: [
-      "/images/projects/DSC06981.jpg", 
-      "/images/projects/DSC07091.jpg",
+      "/images/HeroSection/3.jpg", 
+      "/images/HeroSection/4.jpg",
       "/images/projects/VANITY 5 (4).JPG",
       "/images/projects/House 38.jpg"
     ],
@@ -75,8 +75,8 @@ export const projects: Project[] = [
       "We specified teak, terrazzo, and hand-poured concrete — materials that age gracefully. Integrated lighting systems highlight the architectural volumes, creating an atmosphere of focus and strength.",
     gallery: [
       "/images/projects/House 6.jpg", 
-      "/images/projects/Malani Marble (40).jpg",
-      "/images/projects/TGP03823-HDR-1.jpg"
+      "/images/HeroSection/5.jpg",
+      "/images/HeroSection/7.jpg"
     ],
   },
   {
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     gallery: [
       "/images/projects/TONY _ GUY AGRA (20).jpg", 
       "/images/projects/tng-1 - Edited.jpg",
-      "/images/projects/DSC07091.jpg"
+      "/images/HeroSection/4.jpg"
     ],
   },
   {
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     tagline: "A compact yet expressive lounge nook with a boutique hotel feel.",
     location: "Chandigarh",
     year: "2024",
-    img: "/images/projects/DSC07091.jpg",
+    img: "/images/HeroSection/4.jpg",
     category: "Residential",
     area: "1,800 sq ft",
     description:
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     solution:
       "We introduced a marble-top bar counter with integrated shelving, paired with a bold portrait painting as a focal anchor. Geometric pendant lights soften the proportions.",
     gallery: [
-      "/images/projects/DSC07091.jpg", 
+      "/images/HeroSection/4.jpg", 
       "/images/projects/DSC07329.jpg",
       "/images/projects/VANITY 5 (4).JPG"
     ],
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     gallery: [
       "/images/projects/DSC07337.jpg", 
       "/images/projects/House 6.jpg",
-      "/images/projects/DSC06981.jpg"
+      "/images/HeroSection/3.jpg"
     ],
   },
   {
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     tagline: "A monumental showcase of natural stone as architectural sculpture.",
     location: "Kishangarh",
     year: "2023",
-    img: "/images/projects/Malani Marble (40).jpg",
+    img: "/images/HeroSection/5.jpg",
     category: "Commercial",
     area: "12,000 sq ft",
     description:
@@ -179,9 +179,9 @@ export const projects: Project[] = [
     solution:
       "We created a series of monolithic display walls and integrated dramatic overhead lighting that mimics natural daylight.",
     gallery: [
-      "/images/projects/Malani Marble (40).jpg", 
-      "/images/projects/DSC06981.jpg",
-      "/images/projects/TGP03823-HDR-1.jpg"
+      "/images/HeroSection/5.jpg", 
+      "/images/HeroSection/3.jpg",
+      "/images/HeroSection/7.jpg"
     ],
   },
   {
