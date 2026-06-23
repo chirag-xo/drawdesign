@@ -1,0 +1,20 @@
+<svg viewBox="-10 -10 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0A0A0A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left slope -->
+    <path d="M 99.2 0 L 0 44.3"/>
+    <!-- Right slope -->
+    <path d="M 99.2 0 L 200 47"/>
+    <!-- Left body -->
+    <path d="M 0 44.3 L 76.3 180.4"/>
+    <!-- Right body -->
+    <path d="M 200 47 L 123.7 180.4"/>
+    <!-- Chevron crossbar -->
+    <path d="M 76.3 180.4 L 99.2 163.7 L 123.7 180.4"/>
+    <!-- Left nib -->
+    <path d="M 76.3 180.4 L 99.2 220"/>
+    <!-- Right nib -->
+    <path d="M 123.7 180.4 L 99.2 220"/>
+    <!-- Inner spine (slightly lighter/thinner for contrast) -->
+    <path d="M 99.2 0 L 99.2 163.7" stroke="rgba(10, 10, 10, 0.7)" stroke-width="10"/>
+  </g>
+</svg>

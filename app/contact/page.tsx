@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContactApp from '@/components/contact/ContactApp';
+import StudioMapSection from '@/components/contact/StudioMapSection';
 
 export const metadata: Metadata = {
   title: 'Contact — DRAW Studio',
@@ -10,6 +11,7 @@ export default function ContactPage() {
   return (
     <main style={{ minHeight: '100vh' }}>
       <ContactApp />
+      <StudioMapSection />
     </main>
   );
 }
