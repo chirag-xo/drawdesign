@@ -1,15 +1,22 @@
 'use client';
-
+import { useEffect } from 'react';
 import React, { useState, useMemo } from 'react';
 import FeaturedPost from '@/components/journal/FeaturedPost';
 import JournalFilters from '@/components/journal/JournalFilters';
 import JournalGrid from '@/components/journal/JournalGrid';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import RevealStagger from '@/components/animations/RevealStagger';
+import { getBlogs } from '@/lib/strapi';
 import { journalPosts } from '@/data/journal';
 import styles from './journal.module.css'; // We'll keep the page-level background styling here
 
+
 export default function JournalPage() {
+    useEffect(() => {
+    getBlogs().then(console.log).catch(() => {
+      // Strapi not available — using local data
+    });
+  }, []);
   const [activeFilter, setActiveFilter] = useState('All');
   const [sortBy, setSortBy] = useState('Newest');
 

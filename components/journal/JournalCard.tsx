@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
-import { JournalPost } from '@/data/journal';
+import { JournalPost } from '@/types/journal';
 import styles from './Journal.module.css';
 
 interface JournalCardProps {

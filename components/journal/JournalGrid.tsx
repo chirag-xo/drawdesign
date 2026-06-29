@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { JournalPost } from '@/data/journal';
+import { JournalPost } from '@/types/journal';
 import JournalCard from './JournalCard';
 import styles from './Journal.module.css';
 
