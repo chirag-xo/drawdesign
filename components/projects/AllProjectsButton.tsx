@@ -4,7 +4,7 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { projects } from '@/data/projects';
+import type { Project } from '@/types/project';
 
 type Category = 'All' | 'Residential' | 'Hospitality' | 'Commercial';
 
@@ -15,9 +15,10 @@ interface Props {
   originX: number;
   originY: number;
   onClose: () => void;
+  projects: Project[];
 }
 
-function AllProjectsPanel({ originX, originY, onClose }: Props) {
+function AllProjectsPanel({ originX, originY, onClose, projects }: Props) {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
   const [isMobile, setIsMobile] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -378,7 +379,11 @@ function AllProjectsPanel({ originX, originY, onClose }: Props) {
   );
 }
 
-export default function AllProjectsButton() {
+export default function AllProjectsButton({
+  projects = [],
+}: {
+  projects?: Project[];
+}) {
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -462,6 +467,7 @@ export default function AllProjectsButton() {
             originX={origin.x}
             originY={origin.y}
             onClose={() => setOpen(false)}
+            projects={projects}
           />
         )}
       </AnimatePresence>

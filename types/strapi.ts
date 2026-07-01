@@ -139,3 +139,56 @@ export interface StrapiBlog {
   updatedAt: string;
   publishedAt: string | null;
 }
+
+// ---------------------------------------------------------------------------
+// Project Category content type
+// Confirmed schema: Name (string), slug (uid), Order (integer)
+// ---------------------------------------------------------------------------
+export interface StrapiProjectCategory {
+  id: number;
+  documentId: string;
+  Name: string;
+  slug: string;
+  Order: number | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// Project content type
+// Confirmed schema fields:
+//   Title (string), slug (uid), Description (blocks), CompletionYear (integer),
+//   Location (string), Area (string), HeroImage (media), CoverImage (media),
+//   Gallery (media multiple), ShowInFeaturedProject (boolean), FeaturedOrder (integer),
+//   ShowInSelectedWork (boolean), SelectedOrder (integer), seoTitle (string),
+//   seoDesc (text), ogImage (media), categories (relation)
+// ---------------------------------------------------------------------------
+export interface StrapiProject {
+  id: number;
+  documentId: string;
+  Title: string;
+  slug: string;
+  Description: unknown[];
+  CompletionYear: number;
+  Location: string;
+  Area: string;
+  HeroImage: StrapiMedia | null;
+  CoverImage: StrapiMedia | null;
+  Gallery: StrapiMedia[] | null;
+  ShowInFeaturedProject: boolean;
+  FeaturedOrder: number;
+  ShowInSelectedWork: boolean;
+  SelectedOrder: number;
+  seoTitle: string | null;
+  seoDesc: string | null;
+  ogImage: StrapiMedia | null;
+  categories: StrapiProjectCategory[] | null;
+  DisplayOrder: number | null;
+  Challenge: unknown[];
+  Solution: unknown[];
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+

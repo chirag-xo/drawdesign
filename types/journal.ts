@@ -8,6 +8,8 @@
  *   lib/mappers/blogMapper.ts  (created in Phase 2)
  */
 
+import type { BlocksContent } from '@strapi/blocks-react-renderer';
+
 export type PostCategory =
   | 'Architecture'
   | 'Interior'
@@ -23,9 +25,9 @@ export interface JournalPost {
   /**
    * Rich text content.
    * Phase 1-2: string (from local data)
-   * Phase 4+:  BlocksContent (from @strapi/blocks-react-renderer)
+   * Phase 5+:  BlocksContent (from @strapi/blocks-react-renderer)
    */
-  content?: string;
+  content?: string | BlocksContent;
 
   /** Human-readable date string, e.g. "12 March 2024" */
   date: string;

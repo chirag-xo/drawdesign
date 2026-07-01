@@ -1,66 +1,64 @@
-'use client';
-import { useEffect } from 'react';
-import React, { useState, useMemo } from 'react';
-import FeaturedPost from '@/components/journal/FeaturedPost';
-import JournalFilters from '@/components/journal/JournalFilters';
-import JournalGrid from '@/components/journal/JournalGrid';
-import AnimatedHeading from '@/components/animations/AnimatedHeading';
-import RevealStagger from '@/components/animations/RevealStagger';
+/**
+ * Journal Listing Page — Server Component
+ *
+ * Responsibility:
+ *   - Fetch all blog posts from Strapi
+ *   - Map raw Strapi responses to JournalPost shapes
+ *   - Determine the featured post
+ *   - Handle Strapi unavailability gracefully (never crash)
+ *   - Pass results to JournalPageClient for interactive rendering
+ *
+ * This file MUST NOT:
+ *   - Use useState, useEffect, or any React hooks
+ *   - Import from data/journal.ts
+ *   - Render any interactive UI directly
+ */
+
 import { getBlogs } from '@/lib/strapi';
-import { journalPosts } from '@/data/journal';
-import styles from './journal.module.css'; // We'll keep the page-level background styling here
+import { mapBlogsToJournalPosts } from '@/lib/mappers/blogMapper';
+import JournalPageClient from '@/components/journal/JournalPageClient';
+import type { JournalPost } from '@/types/journal';
+import styles from './journal.module.css';
 
+export const metadata = {
+  title: 'Journal — DRAW Studio',
+  description: 'Thoughts on architecture, interior design, materials, and process from DRAW Studio.',
+};
 
-export default function JournalPage() {
-    useEffect(() => {
-    getBlogs().then(console.log).catch(() => {
-      // Strapi not available — using local data
-    });
-  }, []);
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [sortBy, setSortBy] = useState('Newest');
+export default async function JournalPage() {
+  let posts: JournalPost[] = [];
+  let fetchError: string | null = null;
 
-  const featuredPost = useMemo(() => {
-    return journalPosts.find(post => post.featured) || journalPosts[0];
-  }, []);
+  // ---------------------------------------------------------------------------
+  // Fetch — graceful: Strapi being unreachable must not crash the page
+  // ---------------------------------------------------------------------------
+  try {
+    const raw = await getBlogs();
+    posts = mapBlogsToJournalPosts(raw.data);
+  } catch (err) {
+    // Log on the server for debugging. Never expose the raw error to the client.
+    console.error('[JournalPage] Could not fetch posts from Strapi:', err);
+    fetchError = 'strapi_unavailable';
+  }
 
-  const filteredPosts = useMemo(() => {
-    // Exclude featured post from the grid
-    let posts = journalPosts.filter(post => post.id !== featuredPost.id);
-    
-    // Filter by category
-    if (activeFilter !== 'All') {
-      posts = posts.filter(post => post.category === activeFilter);
-    }
-
-    // Sort by date
-    return [...posts].sort((a, b) => {
-      const dateA = new Date(a.date).getTime();
-      const dateB = new Date(b.date).getTime();
-      return sortBy === 'Newest' ? dateB - dateA : dateA - dateB;
-    });
-  }, [activeFilter, featuredPost, sortBy]);
+  // ---------------------------------------------------------------------------
+  // Featured post selection
+  //
+  // Priority:
+  //   1. Post with featured === true in the CMS
+  //   2. First post in the list (fallback)
+  //   3. null if the list is empty
+  // ---------------------------------------------------------------------------
+  const featuredPost: JournalPost | null =
+    posts.find((p) => p.featured === true) ?? posts[0] ?? null;
 
   return (
     <main className={styles.page}>
-      {/* Step 1: Featured Section */}
-      <div className={styles.featuredSection}>
-        <FeaturedPost post={featuredPost} />
-      </div>
-
-      {/* Step 2: Filters */}
-      <JournalFilters 
-        activeFilter={activeFilter} 
-        onFilterChange={setActiveFilter}
-        sortBy={sortBy}
-        onSortChange={setSortBy}
+      <JournalPageClient
+        allPosts={posts}
+        featuredPost={featuredPost}
+        fetchError={fetchError}
       />
-
-      {/* Step 3: Editorial Grid */}
-      <JournalGrid posts={filteredPosts} />
-      
-      {/* Extra space for scroll quality */}
-      <div style={{ height: '10vh' }} />
     </main>
   );
 }

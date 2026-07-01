@@ -15,8 +15,9 @@
  *   - Construct image URLs using the environment variable
  */
 
-import type { StrapiBlog } from '@/types/strapi';
+import type { StrapiBlog, StrapiMedia } from '@/types/strapi';
 import type { JournalPost, PostCategory } from '@/types/journal';
+import type { BlocksContent } from '@strapi/blocks-react-renderer';
 
 // ---------------------------------------------------------------------------
 // Environment — image URL base
@@ -72,7 +73,7 @@ function formatDate(isoDate: string): string {
  *   ?? only guards null/undefined — an empty string passes through.
  *   || guards null, undefined, AND empty string.
  */
-function getImageUrl(media: StrapiBlog['featuredImage']): string {
+export function getImageUrl(media: StrapiMedia | null | undefined): string {
   if (!media) return '/placeholder.jpg';
 
   // Prefer the large format for better quality; fall back to original.
@@ -120,11 +121,7 @@ export function mapBlogToJournalPost(blog: StrapiBlog): JournalPost {
     title: blog.Title,
     excerpt: blog.Excerpt,
 
-    // Content stays as BlocksContent (unknown[]) — rendered in Phase 4.
-    // Cast to string here only so the existing JournalPost.content?: string
-    // type is satisfied during Phase 2 before the type is updated.
-    // This cast will be removed in Phase 4 when content type changes.
-    content: undefined,
+    content: blog.Content as BlocksContent,
 
     date: formatDate(blog.publishedDate),
     readTime: `${blog.readingTime ?? 5} min read`,

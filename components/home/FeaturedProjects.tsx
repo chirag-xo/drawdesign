@@ -3,11 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
-import { featuredProjects } from '@/data/projects';
+import type { Project } from '@/types/project';
 import { ProjectTransition, ProjectTransitionRef } from '@/components/projects/ProjectTransition';
 import styles from './FeaturedProjects.module.css';
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({
+  projects = [],
+}: {
+  projects?: Project[];
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const transitionRef = useRef<ProjectTransitionRef>(null);
   const [visible, setVisible] = useState(false);
@@ -46,73 +50,81 @@ export default function FeaturedProjects() {
       </div>
 
       {/* Bento Grid */}
-      <div className={styles.grid}>
-        {/* Large featured card */}
-        <div
-          onClick={(e) => handleProjectClick(e, featuredProjects[0].slug)}
-          className={`${styles.cardLarge} ${visible ? styles.cardVisible : ''}`}
-          style={{ '--delay': '0ms', cursor: 'pointer' } as React.CSSProperties}
-        >
-          <div className={styles.imageWrap}>
-            <Image
-              src={featuredProjects[0].gallery[1] || featuredProjects[0].img}
-              alt={featuredProjects[0].title}
-              fill
-              style={{ objectFit: 'cover', objectPosition: 'center' }}
-              sizes="(max-width: 900px) 100vw, 66vw"
-            />
-          </div>
-          <div className={styles.cardOverlay}>
-            <div className={styles.cardMeta}>
-              <span className={styles.location}>{featuredProjects[0].location}</span>
-              <span className={styles.category}>{featuredProjects[0].category}</span>
-            </div>
-            <div className={styles.cardBottom}>
-              <AnimatedHeading elementType="h3" className={styles.cardTitle}>
-                {featuredProjects[0].title}
-              </AnimatedHeading>
-              <p className={styles.cardTagline}>{featuredProjects[0].description}</p>
-              <span className={styles.cardCta}>View Project →</span>
-            </div>
-          </div>
-          <span className={styles.cardNumber}>01</span>
-        </div>
-
-        {/* Stacked smaller cards */}
-        <div className={styles.stackCol}>
-          {featuredProjects.slice(1, 3).map((project, i) => (
+      {projects.length > 0 ? (
+        <div className={styles.grid}>
+          {/* Large featured card */}
+          {projects[0] && (
             <div
-              key={project.slug}
-              onClick={(e) => handleProjectClick(e, project.slug)}
-              className={`${styles.cardSmall} ${visible ? styles.cardVisible : ''}`}
-              style={{ '--delay': `${(i + 1) * 120}ms`, cursor: 'pointer' } as React.CSSProperties}
+              onClick={(e) => handleProjectClick(e, projects[0].slug)}
+              className={`${styles.cardLarge} ${visible ? styles.cardVisible : ''}`}
+              style={{ '--delay': '0ms', cursor: 'pointer' } as React.CSSProperties}
             >
               <div className={styles.imageWrap}>
                 <Image
-                  src={project.gallery[1] || project.img}
-                  alt={project.title}
+                  src={projects[0].gallery[1] || projects[0].img}
+                  alt={projects[0].title}
                   fill
                   style={{ objectFit: 'cover', objectPosition: 'center' }}
-                  sizes="(max-width: 900px) 100vw, 34vw"
+                  sizes="(max-width: 900px) 100vw, 66vw"
                 />
               </div>
               <div className={styles.cardOverlay}>
                 <div className={styles.cardMeta}>
-                  <span className={styles.location}>{project.location}</span>
-                  <span className={styles.category}>{project.category}</span>
+                  <span className={styles.location}>{projects[0].location}</span>
+                  <span className={styles.category}>{projects[0].category}</span>
                 </div>
                 <div className={styles.cardBottom}>
                   <AnimatedHeading elementType="h3" className={styles.cardTitle}>
-                    {project.title}
+                    {projects[0].title}
                   </AnimatedHeading>
+                  <p className={styles.cardTagline}>{projects[0].tagline}</p>
                   <span className={styles.cardCta}>View Project →</span>
                 </div>
               </div>
-              <span className={styles.cardNumber}>0{i + 2}</span>
+              <span className={styles.cardNumber}>01</span>
             </div>
-          ))}
+          )}
+
+          {/* Stacked smaller cards */}
+          <div className={styles.stackCol}>
+            {projects.slice(1, 3).map((project, i) => (
+              <div
+                key={project.slug}
+                onClick={(e) => handleProjectClick(e, project.slug)}
+                className={`${styles.cardSmall} ${visible ? styles.cardVisible : ''}`}
+                style={{ '--delay': `${(i + 1) * 120}ms`, cursor: 'pointer' } as React.CSSProperties}
+              >
+                <div className={styles.imageWrap}>
+                  <Image
+                    src={project.gallery[1] || project.img}
+                    alt={project.title}
+                    fill
+                    style={{ objectFit: 'cover', objectPosition: 'center' }}
+                    sizes="(max-width: 900px) 100vw, 34vw"
+                  />
+                </div>
+                <div className={styles.cardOverlay}>
+                  <div className={styles.cardMeta}>
+                    <span className={styles.location}>{project.location}</span>
+                    <span className={styles.category}>{project.category}</span>
+                  </div>
+                  <div className={styles.cardBottom}>
+                    <AnimatedHeading elementType="h3" className={styles.cardTitle}>
+                      {project.title}
+                    </AnimatedHeading>
+                    <span className={styles.cardCta}>View Project →</span>
+                  </div>
+                </div>
+                <span className={styles.cardNumber}>0{i + 2}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div style={{ textAlign: 'center', padding: '60px 24px', color: 'rgba(0,0,0,0.35)', fontFamily: 'var(--font-body)', fontSize: '14px', letterSpacing: '0.05em' }}>
+          No featured projects available yet.
+        </div>
+      )}
       <ProjectTransition ref={transitionRef} />
     </section>
   );

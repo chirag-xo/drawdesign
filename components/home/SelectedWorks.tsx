@@ -6,29 +6,35 @@ import Image from 'next/image';
 import Link from 'next/link';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import ImageReveal from '@/components/animations/ImageReveal';
-import { projects } from '@/data/projects';
+import type { Project } from '@/types/project';
 import { ProjectTransition, ProjectTransitionRef } from '@/components/projects/ProjectTransition';
 import styles from './SelectedWorks.module.css';
 
-const selectedProjects = projects.map((p) => ({
-  src: p.img,
-  alt: p.title,
-  title: p.title,
-  category: p.category,
-  location: p.location,
-  year: p.year,
-  slug: p.slug,
-}));
-
-const totalProjects = selectedProjects.length;
-const inactiveCount = totalProjects - 1;
-const inactiveRem = inactiveCount * 4.5; // Each inactive card is 4.5rem
-const gapsPx = inactiveCount * 8; // Each gap is 8px
-
-export default function SelectedWorks({ heading = 'Selected Works' }: { heading?: string }) {
+export default function SelectedWorks({
+  heading = 'Selected Works',
+  projects = [],
+}: {
+  heading?: string;
+  projects?: Project[];
+}) {
   const [activeDesktop, setActiveDesktop] = useState<number>(0);
   const [activeMobile, setActiveMobile] = useState<number>(0);
   const transitionRef = useRef<ProjectTransitionRef>(null);
+
+  const selectedProjects = projects.map((p) => ({
+    src: p.img,
+    alt: p.title,
+    title: p.title,
+    category: p.category,
+    location: p.location,
+    year: p.year,
+    slug: p.slug,
+  }));
+
+  const totalProjects = selectedProjects.length;
+  const inactiveCount = Math.max(0, totalProjects - 1);
+  const inactiveRem = inactiveCount * 4.5; // Each inactive card is 4.5rem
+  const gapsPx = inactiveCount * 8; // Each gap is 8px
 
   const handleProjectClick = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
@@ -85,133 +91,134 @@ export default function SelectedWorks({ heading = 'Selected Works' }: { heading?
 
       {/* DESKTOP GALLERY */}
       <div className={styles.desktopOnly}>
-        <motion.div
-          initial={{ opacity: 0, y: 24, scale: 1.02 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '0 var(--gutter, 5vw)',
-          }}
-        >
-          <div
+        {totalProjects > 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 1.02 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
             style={{
               display: 'flex',
-              width: '100%',
-              maxWidth: '1600px',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '8px',
+              padding: '0 var(--gutter, 5vw)',
             }}
           >
-            {selectedProjects.map((project, index) => (
-              <motion.div
-                key={index}
-                style={{
-                  position: 'relative',
-                  cursor: 'pointer',
-                  overflow: 'hidden',
-                  borderRadius: '16px',
-                  flexShrink: 0,
-                  willChange: 'width',
-                  border: '1px solid rgba(0,0,0,0.05)',
-                }}
-                initial={{ width: 'calc(0% + 4.5rem + 0px)', height: '38rem' }}
-                animate={{
-                  width: activeDesktop === index 
-                    ? `calc(100% + -${inactiveRem}rem + -${gapsPx}px)` 
-                    : 'calc(0% + 4.5rem + 0px)',
-                  height: '38rem',
-                }}
-                transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
-                onHoverStart={() => setActiveDesktop(index)}
-                onClick={() => setActiveDesktop(index)}
-              >
+            <div
+              style={{
+                display: 'flex',
+                width: '100%',
+                maxWidth: '1600px',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+              }}
+            >
+              {selectedProjects.map((project, index) => (
+                <motion.div
+                  key={index}
+                  style={{
+                    position: 'relative',
+                    cursor: 'pointer',
+                    overflow: 'hidden',
+                    borderRadius: '16px',
+                    flexShrink: 0,
+                    willChange: 'width',
+                    border: '1px solid rgba(0,0,0,0.05)',
+                  }}
+                  initial={{ width: 'calc(0% + 4.5rem + 0px)', height: '38rem' }}
+                  animate={{
+                    width: activeDesktop === index 
+                      ? `calc(100% + -${inactiveRem}rem + -${gapsPx}px)` 
+                      : 'calc(0% + 4.5rem + 0px)',
+                    height: '38rem',
+                  }}
+                  transition={{ duration: 0.7, ease: [0.32, 0.72, 0, 1] }}
+                  onHoverStart={() => setActiveDesktop(index)}
+                  onClick={() => setActiveDesktop(index)}
+                >
 
-                {/* Dark gradient overlay on active */}
-                <AnimatePresence>
-                  {activeDesktop === index && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4 }}
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background:
-                          'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)',
-                        zIndex: 1,
-                      }}
-                    />
-                  )}
-                </AnimatePresence>
-
-                {/* Project Info on active */}
-                <AnimatePresence>
-                  {activeDesktop === index && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.4, delay: 0.15 }}
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        padding: '28px 24px',
-                        zIndex: 2,
-                      }}
-                    >
-                      <p
+                  {/* Dark gradient overlay on active */}
+                  <AnimatePresence>
+                    {activeDesktop === index && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
                         style={{
-                          fontFamily: 'var(--font-ui)',
-                          fontSize: '9px',
-                          letterSpacing: '0.2em',
-                          textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.5)',
-                          marginBottom: '6px',
+                          position: 'absolute',
+                          inset: 0,
+                          background:
+                            'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)',
+                          zIndex: 1,
+                        }}
+                      />
+                    )}
+                  </AnimatePresence>
+
+                  {/* Project Info on active */}
+                  <AnimatePresence>
+                    {activeDesktop === index && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.4, delay: 0.15 }}
+                        style={{
+                          position: 'absolute',
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          padding: '28px 24px',
+                          zIndex: 2,
                         }}
                       >
-                        {project.category} — {project.year}
-                      </p>
-                      <AnimatedHeading
-                        elementType="h3"
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: 'clamp(18px, 2vw, 24px)',
-                          fontWeight: 300,
-                          letterSpacing: '-0.02em',
-                          color: '#fff',
-                          lineHeight: 1.2,
-                          marginBottom: '16px',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        {project.title}
-                      </AnimatedHeading>
-                      <div
-                        onClick={(e) => handleProjectClick(e, project.slug)}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          fontFamily: 'var(--font-ui)',
-                          fontSize: '10px',
-                          letterSpacing: '0.15em',
-                          textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.7)',
-                          textDecoration: 'none',
-                          borderBottom: '1px solid rgba(255,255,255,0.3)',
-                          paddingBottom: '2px',
-                          transition: 'color 0.3s, border-color 0.3s',
-                          cursor: 'pointer',
+                        <p
+                          style={{
+                            fontFamily: 'var(--font-ui)',
+                            fontSize: '9px',
+                            letterSpacing: '0.2em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(255,255,255,0.5)',
+                            marginBottom: '6px',
+                          }}
+                        >
+                          {project.category} — {project.year}
+                        </p>
+                        <AnimatedHeading
+                          elementType="h3"
+                          style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: 'clamp(18px, 2vw, 24px)',
+                            fontWeight: 300,
+                            letterSpacing: '-0.02em',
+                            color: '#fff',
+                            lineHeight: 1.2,
+                            marginBottom: '16px',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                          }}
+                        >
+                          {project.title}
+                        </AnimatedHeading>
+                        <div
+                          onClick={(e) => handleProjectClick(e, project.slug)}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            fontFamily: 'var(--font-ui)',
+                            fontSize: '10px',
+                            letterSpacing: '0.15em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(255,255,255,0.7)',
+                            textDecoration: 'none',
+                            borderBottom: '1px solid rgba(255,255,255,0.3)',
+                            paddingBottom: '2px',
+                            transition: 'color 0.3s, border-color 0.3s',
+                            cursor: 'pointer',
                         }}
                       >
                         View Project
@@ -241,186 +248,199 @@ export default function SelectedWorks({ heading = 'Selected Works' }: { heading?
             ))}
           </div>
         </motion.div>
-      </div>
+      ) : (
+        <div style={{ textAlign: 'center', padding: '80px 24px', color: 'rgba(0,0,0,0.35)', fontFamily: 'var(--font-body)', fontSize: '14px', letterSpacing: '0.05em' }}>
+          No selected works available yet.
+        </div>
+      )}
+    </div>
+
 
       {/* MOBILE GALLERY */}
       <div className={styles.mobileOnly}>
-        <div style={{ display: 'flex', flexDirection: 'column', width: '100%', gap: '8px', padding: '0 var(--gutter, 5vw)' }}>
-          {selectedProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              style={{ width: '100%' }}
-            >
+        {totalProjects > 0 ? (
+          <div style={{ display: 'flex', flexDirection: 'column', width: '100%', gap: '8px', padding: '0 var(--gutter, 5vw)' }}>
+            {selectedProjects.map((project, index) => (
               <motion.div
-                style={{
-                  position: 'relative',
-                  cursor: 'pointer',
-                  overflow: 'hidden',
-                  borderRadius: '16px',
-                  width: '100%',
-                  border: '1px solid rgba(0,0,0,0.05)',
-                  willChange: 'height',
-                }}
-                initial={{ height: '4.5rem' }}
-                animate={{
-                  height: activeMobile === index ? '24rem' : '4.5rem',
-                }}
-                transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
-                onClick={() => setActiveMobile(index)}
-                whileTap={{ scale: 0.98 }}
+                key={index}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                style={{ width: '100%' }}
               >
-                {/* Dark gradient overlay on active */}
-                <AnimatePresence>
-                  {activeMobile === index && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4 }}
+                <motion.div
+                  style={{
+                    position: 'relative',
+                    cursor: 'pointer',
+                    overflow: 'hidden',
+                    borderRadius: '16px',
+                    width: '100%',
+                    border: '1px solid rgba(0,0,0,0.05)',
+                    willChange: 'height',
+                  }}
+                  initial={{ height: '4.5rem' }}
+                  animate={{
+                    height: activeMobile === index ? '24rem' : '4.5rem',
+                  }}
+                  transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+                  onClick={() => setActiveMobile(index)}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  {/* Dark gradient overlay on active */}
+                  <AnimatePresence>
+                    {activeMobile === index && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background:
+                            'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)',
+                          zIndex: 1,
+                        }}
+                      />
+                    )}
+                  </AnimatePresence>
+
+                  {/* Project Info on active */}
+                  <AnimatePresence>
+                    {activeMobile === index && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.4, delay: 0.15 }}
+                        style={{
+                          position: 'absolute',
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          padding: '24px 20px',
+                          zIndex: 2,
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'flex-start',
+                        }}
+                      >
+                        <p
+                          style={{
+                            fontFamily: 'var(--font-ui)',
+                            fontSize: '9px',
+                            letterSpacing: '0.2em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(255,255,255,0.5)',
+                            marginBottom: '6px',
+                          }}
+                        >
+                          {project.category} — {project.year}
+                        </p>
+                        <AnimatedHeading
+                          elementType="h3"
+                          style={{
+                            fontFamily: 'var(--font-display)',
+                            fontSize: '20px',
+                            fontWeight: 300,
+                            letterSpacing: '-0.02em',
+                            color: '#fff',
+                            lineHeight: 1.2,
+                            marginBottom: '16px',
+                          }}
+                        >
+                          {project.title}
+                        </AnimatedHeading>
+                        <div
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleProjectClick(e, project.slug);
+                          }}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            fontFamily: 'var(--font-ui)',
+                            fontSize: '10px',
+                            letterSpacing: '0.15em',
+                            textTransform: 'uppercase',
+                            color: 'rgba(255,255,255,0.7)',
+                            textDecoration: 'none',
+                            borderBottom: '1px solid rgba(255,255,255,0.3)',
+                            paddingBottom: '2px',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          View Project
+                          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                            <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Inactive label (subtle hint of project title) */}
+                  <AnimatePresence>
+                    {activeMobile !== index && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          zIndex: 2,
+                          background: 'rgba(0,0,0,0.35)',
+                        }}
+                      >
+                        <p
+                          style={{
+                            fontFamily: 'var(--font-ui)',
+                            fontSize: '10px',
+                            letterSpacing: '0.2em',
+                            textTransform: 'uppercase',
+                            color: '#fff',
+                          }}
+                        >
+                          {project.title}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Image */}
+                  <ImageReveal style={{ width: '100%', height: '100%' }}>
+                    <Image
+                      src={project.src}
+                      alt={project.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 36rem"
+                      priority={index < 2}
                       style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background:
-                          'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)',
-                        zIndex: 1,
+                        objectFit: 'cover',
+                        display: 'block',
+                        transition: 'transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1)',
+                        transform: activeMobile === index ? 'scale(1)' : 'scale(1.05)',
                       }}
                     />
-                  )}
-                </AnimatePresence>
-
-                {/* Project Info on active */}
-                <AnimatePresence>
-                  {activeMobile === index && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.4, delay: 0.15 }}
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        padding: '24px 20px',
-                        zIndex: 2,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'flex-start',
-                      }}
-                    >
-                      <p
-                        style={{
-                          fontFamily: 'var(--font-ui)',
-                          fontSize: '9px',
-                          letterSpacing: '0.2em',
-                          textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.5)',
-                          marginBottom: '6px',
-                        }}
-                      >
-                        {project.category} — {project.year}
-                      </p>
-                      <AnimatedHeading
-                        elementType="h3"
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: '20px',
-                          fontWeight: 300,
-                          letterSpacing: '-0.02em',
-                          color: '#fff',
-                          lineHeight: 1.2,
-                          marginBottom: '16px',
-                        }}
-                      >
-                        {project.title}
-                      </AnimatedHeading>
-                      <div
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleProjectClick(e, project.slug);
-                        }}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          fontFamily: 'var(--font-ui)',
-                          fontSize: '10px',
-                          letterSpacing: '0.15em',
-                          textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.7)',
-                          textDecoration: 'none',
-                          borderBottom: '1px solid rgba(255,255,255,0.3)',
-                          paddingBottom: '2px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        View Project
-                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                          <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Inactive label (subtle hint of project title) */}
-                <AnimatePresence>
-                  {activeMobile !== index && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        zIndex: 2,
-                        background: 'rgba(0,0,0,0.35)',
-                      }}
-                    >
-                      <p
-                        style={{
-                          fontFamily: 'var(--font-ui)',
-                          fontSize: '10px',
-                          letterSpacing: '0.2em',
-                          textTransform: 'uppercase',
-                          color: '#fff',
-                        }}
-                      >
-                        {project.title}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Image */}
-                <ImageReveal style={{ width: '100%', height: '100%' }}>
-                  <Image
-                    src={project.src}
-                    alt={project.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 36rem"
-                    priority={index < 2}
-                    style={{
-                      objectFit: 'cover',
-                      display: 'block',
-                      transition: 'transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1)',
-                      transform: activeMobile === index ? 'scale(1)' : 'scale(1.05)',
-                    }}
-                  />
-                </ImageReveal>
+                  </ImageReveal>
+                </motion.div>
               </motion.div>
-            </motion.div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', padding: '60px 24px', color: 'rgba(0,0,0,0.35)', fontFamily: 'var(--font-body)', fontSize: '13px', letterSpacing: '0.05em' }}>
+            No selected works available yet.
+          </div>
+        )}
       </div>
+
 
       {/* Footer CTA */}
       <div

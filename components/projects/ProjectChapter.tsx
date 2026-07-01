@@ -9,7 +9,7 @@ import { useGSAP } from '@gsap/react';
 import AnimatedHeading from '../animations/AnimatedHeading';
 import RevealStagger from '../animations/RevealStagger';
 import styles from '@/app/projects/projects.module.css';
-import { Project } from '@/data/projects';
+import type { Project } from '@/types/project';
 
 gsap.registerPlugin(ScrollTrigger);
 

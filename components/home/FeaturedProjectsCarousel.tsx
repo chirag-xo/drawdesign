@@ -6,7 +6,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import ImageReveal from '@/components/animations/ImageReveal';
-import { projects } from '@/data/projects';
+import type { Project } from '@/types/project';
 import { ProjectTransition, ProjectTransitionRef } from '@/components/projects/ProjectTransition';
 
 const AUTOPLAY_INTERVAL = 3500;
@@ -69,7 +69,11 @@ function getSlotConfig(
   }
 }
 
-export default function FeaturedProjectsCarousel() {
+export default function FeaturedProjectsCarousel({
+  projects = [],
+}: {
+  projects?: Project[];
+}) {
   const TOTAL = projects.length;
   const [current, setCurrent] = useState(0);
   const [displayCurrent, setDisplayCurrent] = useState(0);
@@ -113,6 +117,7 @@ export default function FeaturedProjectsCarousel() {
 
   const positionCards = useCallback(
     (activeIndex: number) => {
+      if (TOTAL === 0) return;
       const cw = containerRef.current?.offsetWidth ?? containerW;
       const ch = isMobile ? 460 : isTablet ? 440 : 600;
       projects.forEach((_, i) => {
@@ -126,23 +131,25 @@ export default function FeaturedProjectsCarousel() {
         el.style.filter = config.brightness < 1 ? `brightness(${config.brightness})` : 'none';
       });
     },
-    [containerW, isMobile, isTablet, TOTAL]
+    [containerW, isMobile, isTablet, TOTAL, projects]
   );
 
-  useEffect(() => { positionCards(current); }, [isMobile, isTablet, containerW]); // eslint-disable-line
+  useEffect(() => { positionCards(current); }, [isMobile, isTablet, containerW, current, positionCards]);
 
   const startKenBurns = useCallback((activeIndex: number) => {
+    if (TOTAL === 0) return;
     if (kenBurnsRef.current) kenBurnsRef.current.kill();
     const img = imgRefs.current[activeIndex];
     if (!img) return;
     imgRefs.current.forEach((im) => { if (im) gsap.set(im, { scale: 1 }); });
     kenBurnsRef.current = gsap.to(img, { scale: 1.06, duration: 6, ease: 'none' });
-  }, []);
+  }, [TOTAL]);
 
-  useEffect(() => { startKenBurns(current); }, []); // eslint-disable-line
+  useEffect(() => { startKenBurns(current); }, [current, startKenBurns]);
 
   const animateTo = useCallback(
     (newIndex: number) => {
+      if (TOTAL < 3) return; // Disable animations / looping if less than 3 projects
       if (animatingRef.current) return;
       const target = wrap(newIndex, TOTAL);
       if (target === current) return;
@@ -178,7 +185,7 @@ export default function FeaturedProjectsCarousel() {
       const currentImg = imgRefs.current[current];
       if (currentImg) tl.to(currentImg, { scale: 1, duration: TRANSITION_DURATION, ease: EASING }, 0);
     },
-    [current, containerW, isMobile, isTablet, startKenBurns, TOTAL]
+    [current, containerW, isMobile, isTablet, startKenBurns, TOTAL, projects]
   );
 
   const clearTimers = useCallback(() => {
@@ -190,17 +197,18 @@ export default function FeaturedProjectsCarousel() {
   const goPrev = useCallback(() => animateTo(current - 1), [current, animateTo]);
 
   const goTo = useCallback((index: number) => {
+    if (TOTAL < 3) return;
     if (animatingRef.current) return;
     setAutoPlayActive(false);
     clearTimers();
     setDotProgress(0);
     animateTo(index);
     setTimeout(() => setAutoPlayActive(true), TRANSITION_DURATION * 1000 + 100);
-  }, [animateTo, clearTimers]);
+  }, [animateTo, clearTimers, TOTAL]);
 
   // Auto-play with progress
   useEffect(() => {
-    if (!autoPlayActive) return;
+    if (TOTAL < 3 || !autoPlayActive) return;
     setDotProgress(0);
     progressStartRef.current = Date.now();
     const update = () => {
@@ -211,20 +219,22 @@ export default function FeaturedProjectsCarousel() {
     progressRef.current = requestAnimationFrame(update);
     autoPlayRef.current = setTimeout(() => animateTo(current + 1), AUTOPLAY_INTERVAL);
     return () => clearTimers();
-  }, [current, autoPlayActive, clearTimers, animateTo]);
+  }, [current, autoPlayActive, clearTimers, animateTo, TOTAL]);
 
   // Keyboard
   useEffect(() => {
+    if (TOTAL < 3) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goNext, goPrev]);
+  }, [goNext, goPrev, TOTAL]);
 
   // Touch swipe
   useEffect(() => {
+    if (TOTAL < 3) return;
     const el = containerRef.current;
     if (!el) return;
     let startX = 0;
@@ -236,10 +246,11 @@ export default function FeaturedProjectsCarousel() {
     el.addEventListener('touchstart', onStart, { passive: true });
     el.addEventListener('touchend', onEnd, { passive: true });
     return () => { el.removeEventListener('touchstart', onStart); el.removeEventListener('touchend', onEnd); };
-  }, [goNext, goPrev]);
+  }, [goNext, goPrev, TOTAL]);
 
   // Click on thirds
   useEffect(() => {
+    if (TOTAL < 3) return;
     const el = containerRef.current;
     if (!el || isMobile) return;
     const onClick = (e: MouseEvent) => {
@@ -252,9 +263,10 @@ export default function FeaturedProjectsCarousel() {
     };
     el.addEventListener('click', onClick);
     return () => el.removeEventListener('click', onClick);
-  }, [goNext, goPrev, isMobile]);
+  }, [goNext, goPrev, isMobile, TOTAL]);
 
   const getSlot = (index: number): number => {
+    if (TOTAL === 0) return 0;
     const diff = index - displayCurrent;
     const wrappedDiff = Math.abs(diff) <= TOTAL / 2 ? diff : diff > 0 ? diff - TOTAL : diff + TOTAL;
     return wrappedDiff;
@@ -293,8 +305,8 @@ export default function FeaturedProjectsCarousel() {
             Featured Projects
           </AnimatedHeading>
         </div>
-        {/* Counter — hidden on mobile */}
-        {!isMobile && (
+        {/* Counter — hidden on mobile and if TOTAL < 3 */}
+        {!isMobile && TOTAL >= 3 && (
           <div style={{
             display: 'flex',
             alignItems: 'baseline',
@@ -319,133 +331,148 @@ export default function FeaturedProjectsCarousel() {
         )}
       </div>
 
-      {/* Carousel */}
-      <div
-        ref={containerRef}
-        onMouseEnter={() => { setAutoPlayActive(false); clearTimers(); setDotProgress(0); }}
-        onMouseLeave={() => setAutoPlayActive(true)}
-        style={{
-          position: 'relative',
-          width: '100%',
-          overflow: 'hidden',
-          cursor: 'default',
-          height: carouselH,
-        }}
-      >
-        {projects.map((project, index) => {
-          const slot = getSlot(index);
-          const isActive = slot === 0;
-          const isAdjacent = Math.abs(slot) === 1;
+      {/* Carousel Container */}
+      {TOTAL > 0 ? (
+        <div
+          ref={containerRef}
+          onMouseEnter={() => { if (TOTAL >= 3) { setAutoPlayActive(false); clearTimers(); setDotProgress(0); } }}
+          onMouseLeave={() => { if (TOTAL >= 3) setAutoPlayActive(true); }}
+          style={{
+            position: 'relative',
+            width: '100%',
+            overflow: 'hidden',
+            cursor: 'default',
+            height: carouselH,
+          }}
+        >
+          {projects.map((project, index) => {
+            const slot = getSlot(index);
+            const isActive = slot === 0;
+            const isAdjacent = Math.abs(slot) === 1;
 
-          return (
-            <div
-              key={project.slug}
-              ref={(el) => { cardRefs.current[index] = el; }}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                borderRadius: isMobile ? '0px' : '10px',
-                overflow: 'hidden',
-                backgroundColor: '#1a1815',
-                willChange: 'width, height, transform, opacity',
-              }}
-            >
+            return (
               <div
-                ref={(el) => { imgRefs.current[index] = el; }}
+                key={project.slug}
+                ref={(el) => { cardRefs.current[index] = el; }}
                 style={{
                   position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  willChange: 'transform',
+                  top: 0,
+                  left: 0,
+                  borderRadius: isMobile ? '0px' : '10px',
+                  overflow: 'hidden',
+                  backgroundColor: '#1a1815',
+                  willChange: 'width, height, transform, opacity',
                 }}
               >
-                <ImageReveal style={{ width: '100%', height: '100%' }}>
-                  <Image
-                    src={project.gallery[1] || project.img}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 680px, 1060px"
-                    priority={index < 3}
-                    style={{
-                      objectFit: 'cover',
-                      objectPosition: 'center',
-                      userSelect: 'none',
-                      pointerEvents: 'none',
-                    }}
-                  />
-                </ImageReveal>
-              </div>
+                <div
+                  ref={(el) => { imgRefs.current[index] = el; }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    willChange: 'transform',
+                  }}
+                >
+                  <ImageReveal style={{ width: '100%', height: '100%' }}>
+                    <Image
+                      src={project.gallery[1] || project.img}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 680px, 1060px"
+                      priority={index < 3}
+                      style={{
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                        userSelect: 'none',
+                        pointerEvents: 'none',
+                      }}
+                    />
+                  </ImageReveal>
+                </div>
 
-              {/* Non-active darkening */}
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: isActive ? 'transparent' : 'rgba(8,6,5,0.15)',
-                transition: 'background 0.8s ease',
-                zIndex: 2,
-                pointerEvents: 'none',
-              }} />
-
-              {/* Bottom gradient (active only) */}
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.8) 100%)',
-                opacity: isActive ? 1 : 0,
-                transition: 'opacity 0.6s ease',
-                zIndex: 3,
-                pointerEvents: 'none',
-              }} />
-
-              {/* Adjacent card label */}
-              {!isActive && isAdjacent && (
+                {/* Non-active darkening */}
                 <div style={{
                   position: 'absolute',
-                  top: '14px',
-                  left: '14px',
-                  right: '14px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
+                  inset: 0,
+                  background: isActive ? 'transparent' : 'rgba(8,6,5,0.15)',
+                  transition: 'background 0.8s ease',
+                  zIndex: 2,
+                  pointerEvents: 'none',
+                }} />
+
+                {/* Bottom gradient (active only) */}
+                <div style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.8) 100%)',
+                  opacity: isActive ? 1 : 0,
+                  transition: 'opacity 0.6s ease',
+                  zIndex: 3,
+                  pointerEvents: 'none',
+                }} />
+
+                {/* Adjacent card label */}
+                {!isActive && isAdjacent && (
+                  <div style={{
+                    position: 'absolute',
+                    top: '14px',
+                    left: '14px',
+                    right: '14px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    zIndex: 4,
+                  }}>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: '9px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      {project.category}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: '9px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.04em' }}>
+                      {project.year}
+                    </span>
+                  </div>
+                )}
+
+                {/* Active card info */}
+                <div style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  padding: '20px 24px 28px',
                   zIndex: 4,
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive ? 'translateY(0)' : 'translateY(12px)',
+                  transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s',
+                  pointerEvents: isActive ? 'auto' : 'none',
                 }}>
-                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: '9px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                    {project.category}
-                  </span>
-                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: '9px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.04em' }}>
-                    {project.year}
-                  </span>
-                </div>
-              )}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>
+                      {project.category}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', color: 'rgba(255,255,255,0.55)' }}>
+                      {project.year}
+                    </span>
+                  </div>
 
-              {/* Active card info */}
-              <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                padding: '20px 24px 28px',
-                zIndex: 4,
-                opacity: isActive ? 1 : 0,
-                transform: isActive ? 'translateY(0)' : 'translateY(12px)',
-                transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s',
-                pointerEvents: isActive ? 'auto' : 'none',
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>
-                    {project.category}
-                  </span>
-                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', color: 'rgba(255,255,255,0.55)' }}>
-                    {project.year}
-                  </span>
-                </div>
-
-                {isActive ? (
-                  <div
-                    onClick={(e) => handleProjectClick(e, project.slug)}
-                    style={{ textDecoration: 'none', display: 'block', cursor: 'pointer' }}
-                  >
+                  {isActive ? (
+                    <div
+                      onClick={(e) => handleProjectClick(e, project.slug)}
+                      style={{ textDecoration: 'none', display: 'block', cursor: 'pointer' }}
+                    >
+                      <span style={{
+                        fontFamily: 'var(--font-display)',
+                        display: 'block',
+                        fontSize: 'clamp(22px, 2.5vw, 32px)',
+                        fontWeight: 300,
+                        letterSpacing: '-0.01em',
+                        color: '#fff',
+                        lineHeight: 1.2,
+                        marginBottom: '6px',
+                      }}>
+                        {project.title}
+                      </span>
+                    </div>
+                  ) : (
                     <span style={{
                       fontFamily: 'var(--font-display)',
                       display: 'block',
@@ -458,75 +485,68 @@ export default function FeaturedProjectsCarousel() {
                     }}>
                       {project.title}
                     </span>
-                  </div>
-                ) : (
-                  <span style={{
-                    fontFamily: 'var(--font-display)',
-                    display: 'block',
-                    fontSize: 'clamp(22px, 2.5vw, 32px)',
-                    fontWeight: 300,
-                    letterSpacing: '-0.01em',
-                    color: '#fff',
-                    lineHeight: 1.2,
-                    marginBottom: '6px',
-                  }}>
-                    {project.title}
-                  </span>
-                )}
+                  )}
 
-                <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  {project.location} · {project.area}
-                </span>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                    {project.location} · {project.area}
+                  </span>
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div style={{ textAlign: 'center', padding: '80px 24px', color: 'rgba(0,0,0,0.35)', fontFamily: 'var(--font-body)', fontSize: '14px', letterSpacing: '0.05em' }}>
+          No featured projects available yet.
+        </div>
+      )}
 
       {/* Progress dot indicators */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginTop: '22px' }}>
-        {projects.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Go to project ${i + 1}`}
-            style={{
-              position: 'relative',
-              border: 'none',
-              padding: 0,
-              borderRadius: '2px',
-              cursor: 'pointer',
-              overflow: 'hidden',
-              width: i === displayCurrent ? '52px' : '6px',
-              height: '3px',
-              background: 'rgba(0,0,0,0.12)',
-              transition: 'width 0.4s cubic-bezier(0.77, 0, 0.175, 1)',
-            }}
-          >
-            {i === displayCurrent && (
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                height: '100%',
+      {TOTAL >= 3 && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', marginTop: '22px' }}>
+          {projects.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`Go to project ${i + 1}`}
+              style={{
+                position: 'relative',
+                border: 'none',
+                padding: 0,
                 borderRadius: '2px',
-                background: '#0D0D0D',
-                width: `${dotProgress}%`,
-              }} />
-            )}
-            {i !== displayCurrent && (
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                borderRadius: '2px',
-                background: i < displayCurrent ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.12)',
-              }} />
-            )}
-          </button>
-        ))}
-      </div>
+                cursor: 'pointer',
+                overflow: 'hidden',
+                width: i === displayCurrent ? '52px' : '6px',
+                height: '3px',
+                background: 'rgba(0,0,0,0.12)',
+                transition: 'width 0.4s cubic-bezier(0.77, 0, 0.175, 1)',
+              }}
+            >
+              {i === displayCurrent && (
+                <div style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  height: '100%',
+                  borderRadius: '2px',
+                  background: '#0D0D0D',
+                  width: `${dotProgress}%`,
+                }} />
+              )}
+              {i !== displayCurrent && (
+                <div style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: '2px',
+                  background: i < displayCurrent ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.12)',
+                }} />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {isMobile && (
+      {isMobile && TOTAL >= 3 && (
         <p style={{ textAlign: 'center', marginTop: '12px', fontFamily: 'var(--font-ui)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.15)' }}>
           Swipe to navigate
         </p>

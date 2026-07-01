@@ -22,6 +22,7 @@
 import type {
   StrapiCollectionResponse,
   StrapiBlog,
+  StrapiProject,
 } from '@/types/strapi';
 
 // ---------------------------------------------------------------------------
@@ -111,4 +112,62 @@ export async function getBlogBySlug(
   }
 
   return response.data[0];
+}
+
+/**
+ * Fetch all published projects from Strapi.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getProjects(): Promise<
+  StrapiCollectionResponse<StrapiProject>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiProject>>(
+    '/api/projects?sort=DisplayOrder:asc&populate=*',
+    { next: { revalidate: 60 } }
+  );
+}
+
+/**
+ * Fetch a single project entry by its slug field.
+ * Returns null if no entry matches the slug.
+ */
+export async function getProjectBySlug(
+  slug: string
+): Promise<StrapiProject | null> {
+  const response = await strapiGet<StrapiCollectionResponse<StrapiProject>>(
+    `/api/projects?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+    { next: { revalidate: 300 } }
+  );
+
+  if (!response.data || response.data.length === 0) {
+    return null;
+  }
+
+  return response.data[0];
+}
+
+/**
+ * Fetch selected projects from Strapi, filtered by ShowInSelectedWork and sorted by SelectedOrder.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getSelectedProjects(): Promise<
+  StrapiCollectionResponse<StrapiProject>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiProject>>(
+    '/api/projects?filters[ShowInSelectedWork][$eq]=true&sort=SelectedOrder:asc&populate=*',
+    { next: { revalidate: 60 } }
+  );
+}
+
+/**
+ * Fetch featured projects from Strapi, filtered by ShowInFeaturedProject and sorted by FeaturedOrder.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getFeaturedProjects(): Promise<
+  StrapiCollectionResponse<StrapiProject>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiProject>>(
+    '/api/projects?filters[ShowInFeaturedProject][$eq]=true&sort=FeaturedOrder:asc&populate=*',
+    { next: { revalidate: 60 } }
+  );
 }

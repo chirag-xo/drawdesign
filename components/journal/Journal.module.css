@@ -418,3 +418,25 @@
   color: var(--color-text-primary);
   background: rgba(0, 0, 0, 0.02);
 }
+
+/* -------------------------------------------------------------------------
+   Empty / Error states
+   Used by JournalPageClient for: no posts, fetch error, one-post-only states
+   ------------------------------------------------------------------------- */
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 4%;
+  min-height: 40vh;
+}
+
+.emptyStateText {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-align: center;
+}

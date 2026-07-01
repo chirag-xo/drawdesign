@@ -2,7 +2,10 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
-import { journalPosts } from '@/data/journal';
+import { getBlogBySlug } from '@/lib/strapi';
+import { mapBlogToJournalPost } from '@/lib/mappers/blogMapper';
+import { JournalPostContent } from '@/components/journal/JournalPostContent';
+import type { BlocksContent } from '@strapi/blocks-react-renderer';
 import styles from './journal-post.module.css';
 
 interface PostPageProps {
@@ -10,21 +13,25 @@ interface PostPageProps {
 }
 
 export async function generateMetadata({ params }: PostPageProps) {
-  const post = journalPosts.find((p) => p.slug === params.slug);
-  if (!post) return {};
+  const rawBlog = await getBlogBySlug(params.slug);
+  if (!rawBlog) return {};
+
+  const post = mapBlogToJournalPost(rawBlog);
 
   return {
-    title: `${post.title} — DRAW Studio`,
-    description: post.excerpt,
+    title: `${post.seoTitle || post.title} — DRAW Studio`,
+    description: post.seoDescription || post.excerpt,
   };
 }
 
-export default function JournalPostPage({ params }: PostPageProps) {
-  const post = journalPosts.find((p) => p.slug === params.slug);
+export default async function JournalPostPage({ params }: PostPageProps) {
+  const rawBlog = await getBlogBySlug(params.slug);
 
-  if (!post) {
+  if (!rawBlog) {
     notFound();
   }
+
+  const post = mapBlogToJournalPost(rawBlog);
 
   const titleWords = post.title.split(' ');
   const accentIndex = Math.floor(titleWords.length / 2);
@@ -66,7 +73,7 @@ export default function JournalPostPage({ params }: PostPageProps) {
       </div>
 
       <JournalPostContent 
-        content={post.content || ''} 
+        content={post.content as BlocksContent | undefined} 
         excerpt={post.excerpt} 
       />
 
@@ -75,5 +82,3 @@ export default function JournalPostPage({ params }: PostPageProps) {
     </article>
   );
 }
-
-import { JournalPostContent } from '@/components/journal/JournalPostContent';
