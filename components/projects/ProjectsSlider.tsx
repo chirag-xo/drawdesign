@@ -102,17 +102,39 @@ export default function ProjectsSlider({
 
   // Touch
   const touchStartY = useRef(0);
+  const touchStartX = useRef(0);
   useEffect(() => {
     if (total <= 1) return;
-    const onStart = (e: TouchEvent) => { touchStartY.current = e.touches[0].clientY; };
-    const onEnd   = (e: TouchEvent) => {
-      const diff = touchStartY.current - e.touches[0].clientY;
-      if (Math.abs(diff) > 60) goTo(diff > 0 ? 1 : -1);
+    const isInsidePanel = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('#all-projects-panel'));
+
+    const onStart = (e: TouchEvent) => {
+      if (isInsidePanel(e.target) || !e.touches[0]) return;
+      touchStartY.current = e.touches[0].clientY;
+      touchStartX.current = e.touches[0].clientX;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (isInsidePanel(e.target)) return;
+      e.preventDefault();
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (isInsidePanel(e.target)) return;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+      const diffY = touchStartY.current - touch.clientY;
+      const diffX = touchStartX.current - touch.clientX;
+      if (Math.abs(diffY) >= Math.abs(diffX)) {
+        if (Math.abs(diffY) > 40) goTo(diffY > 0 ? 1 : -1);
+      } else {
+        if (Math.abs(diffX) > 40) goTo(diffX > 0 ? 1 : -1);
+      }
     };
     window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove',  onMove,  { passive: false });
     window.addEventListener('touchend',   onEnd,   { passive: true });
     return () => {
       window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchmove',  onMove);
       window.removeEventListener('touchend',   onEnd);
     };
   }, [goTo, total]);
