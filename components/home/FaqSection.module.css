@@ -33,7 +33,7 @@
 .inner {
   position: relative;
   z-index: 1;
-  max-width: 1280px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 
@@ -179,6 +179,14 @@
   line-height: 1.7;
   color: rgba(0, 0, 0, 0.7); /* DARKER TEXT for visibility on Gunmetal */
   transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.answer p {
+  margin: 0;
+}
+
+.answer p + p {
+  margin-top: 1em;
 }
 
 .answerHidden {

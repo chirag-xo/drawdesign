@@ -26,7 +26,7 @@ const services = [
     label: 'Turnkey Interior Design',
     title: 'Architecture and interiors under one roof',
     description: 'A singular vision from envelope to furniture. Our integrated team ensures full accountability and uncompromising quality across every detail.',
-    image: '/images/projects/DSC06981.jpg',
+    image: '/images/projects/Copy of TGP04029-HDR-1.jpg',
     link: '/turnkey-interior-design-mumbai'
   },
   {
@@ -47,7 +47,7 @@ const services = [
     label: 'Luxury Home Renovation',
     title: 'Reimagining homes for modern life',
     description: 'Transforming existing structures into contemporary masterpieces while respecting the architectural heritage and the life you have grown into.',
-    image: '/images/projects/DSC07091.jpg',
+    image: '/images/projects/House 39.jpg',
     link: '/luxury-renovation-architect-mumbai'
   }
 ];

@@ -67,7 +67,9 @@ export default function ProjectChapter({ project, index }: ProjectChapterProps) 
               alt={project.title}
               fill
               style={{ objectFit: 'cover' }}
-              priority={index < 2}
+              priority
+              loading="eager"
+              sizes="(max-width: 768px) 100vw, 80vw"
             />
           </div>
         </div>
@@ -114,6 +116,8 @@ export default function ProjectChapter({ project, index }: ProjectChapterProps) 
                 alt={`${project.title} detail ${i}`}
                 fill
                 style={{ objectFit: 'cover' }}
+                loading="eager"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           ))}

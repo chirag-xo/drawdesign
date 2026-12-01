@@ -27,6 +27,23 @@ export default function ProjectsSlider({
   
   const total = projects.length;
 
+  // Preload adjacent project images for instant transitions
+  useEffect(() => {
+    if (total <= 1) return;
+    const indicesToPreload = [
+      (current + 1) % total,
+      (current + 2) % total,
+      (current - 1 + total) % total,
+    ];
+    indicesToPreload.forEach((idx) => {
+      const src = projects[idx]?.img;
+      if (src && typeof window !== 'undefined') {
+        const img = new window.Image();
+        img.src = src;
+      }
+    });
+  }, [current, projects, total]);
+
   const handleViewProject = (e: React.MouseEvent, slug: string) => {
     e.preventDefault();
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -224,6 +241,7 @@ export default function ProjectsSlider({
             alt={project.title}
             fill
             sizes="100vw"
+            quality={95}
             priority={true}
             style={{
               objectFit: 'cover',

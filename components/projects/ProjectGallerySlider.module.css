@@ -1,0 +1,155 @@
+.gallerySection {
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(48px, 6vw, 80px) 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+  padding: 0 var(--gutter, 5vw);
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.4);
+  margin: 0;
+}
+
+/* Stage Wrapper with side whitespace for arrows */
+.stageWrapper {
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 32px);
+  position: relative;
+}
+
+/* Fixed Unified Stage: 72–75vh, stable height across all aspect ratios */
+.stage {
+  flex: 1;
+  width: 100%;
+  height: clamp(420px, 72vh, 800px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Image Container */
+.imageContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+/* Contained Image: Never cropped, preserves natural aspect ratio */
+.containedImage {
+  object-fit: contain !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Desktop Navigation Arrows (in outer whitespace) */
+.navButton {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  color: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.navButton:hover {
+  background: #0d0d0d;
+  color: #ffffff;
+  border-color: #0d0d0d;
+  transform: scale(1.05);
+}
+
+.navButton:active {
+  transform: scale(0.96);
+}
+
+/* Footer: Counter & Navigation */
+.footer {
+  margin-top: clamp(24px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter, 5vw);
+}
+
+.mobileNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.mobileNavButton {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: #ffffff;
+  color: #0d0d0d;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.counter {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .stageWrapper {
+    padding: 0 16px;
+    gap: 0;
+  }
+
+  .stage {
+    height: clamp(340px, 58vh, 520px);
+  }
+
+  .navButton {
+    display: none;
+  }
+
+  .mobileNavButton {
+    display: inline-flex;
+  }
+}

@@ -170,7 +170,7 @@ export interface StrapiProject {
   Title: string;
   slug: string;
   Description: unknown[];
-  CompletionYear: number;
+  CompletionYear: string | number;
   Location: string;
   Area: string;
   HeroImage: StrapiMedia | null;
@@ -192,3 +192,81 @@ export interface StrapiProject {
   publishedAt: string | null;
 }
 
+// ---------------------------------------------------------------------------
+// Testimonial content type
+// Confirmed schema fields:
+//   Name (string), Quote (long text), Company (string), Role (string),
+//   Featured (boolean), DisplayOrder (number), Project (relation -> Project)
+// ---------------------------------------------------------------------------
+export interface StrapiTestimonial {
+  id: number;
+  documentId: string;
+  Name: string;
+  Quote: string;
+  Company: string;
+  Role: string;
+  Featured?: boolean;
+  DisplayOrder: number;
+  project: StrapiProject | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// FAQ content type
+// Confirmed schema fields:
+//   Question (string), Answer (blocks), Featured (boolean), DisplayOrder (number)
+// ---------------------------------------------------------------------------
+export interface StrapiFAQ {
+  id: number;
+  documentId: string;
+  Question: string;
+  Answer: unknown[];
+  Featured?: boolean;
+  DisplayOrder: number | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// Team Member content type
+// Confirmed schema fields:
+//   Name (string), Role (string), Image/Picture (media), DisplayOrder (number),
+//   Tagline (string)
+// ---------------------------------------------------------------------------
+export interface StrapiTeamMember {
+  id: number;
+  documentId: string;
+  Name: string;
+  Role: string;
+  Image?: StrapiMedia | null;
+  Picture?: StrapiMedia | null;
+  DisplayOrder?: number | null;
+  Tagline?: string | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// Media Item content type
+// Confirmed schema fields:
+//   Title (string), Source (string), Date (string), Link (string),
+//   Image (media), IsFeatured (boolean), DisplayOrder (integer)
+// ---------------------------------------------------------------------------
+export interface StrapiMediaItem {
+  id: number;
+  documentId: string;
+  Title: string;
+  Source: string;
+  Date?: string | null;
+  Link?: string | null;
+  Image?: StrapiMedia | null;
+  IsFeatured?: boolean | null;
+  DisplayOrder?: number | null;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+}

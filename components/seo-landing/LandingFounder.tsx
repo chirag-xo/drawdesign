@@ -33,7 +33,7 @@ export default function LandingFounder() {
         >
           <div className={styles.photoInner}>
             <Image
-              src="/images/projects/DSC07091.jpg"
+              src="/images/projects/House 39.jpg"
               alt="Bhanu Kharbanda — Co-Founder & Principal Architect, DRAW Studio"
               fill
               sizes="(max-width: 1024px) 90vw, 38vw"

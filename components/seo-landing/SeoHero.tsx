@@ -9,10 +9,10 @@ import styles from './SeoHero.module.css';
 // Project images from /public — auto-rotating gallery
 const heroImages = [
   { src: '/images/projects/DSC07329.jpg', alt: 'DRAW Studio — luxury interior design Mumbai' },
-  { src: '/images/projects/DSC07091.jpg', alt: 'Contemporary residential architecture by DRAW Studio' },
+  { src: '/images/projects/House 39.jpg', alt: 'Contemporary residential architecture by DRAW Studio' },
   { src: '/images/projects/House 38.jpg', alt: 'Premium home interior design — DRAW Studio' },
-  { src: '/images/projects/TGP03823-HDR-1.jpg', alt: 'Architectural space by DRAW Studio' },
-  { src: '/images/projects/Malani Marble (40).jpg', alt: 'Material-focused interior by DRAW Studio' },
+  { src: '/images/projects/TGP03936-HDR-1.jpg', alt: 'Architectural space by DRAW Studio' },
+  { src: '/images/projects/VANITY 5 (4).JPG', alt: 'Material-focused interior by DRAW Studio' },
   { src: '/images/projects/DSC07337.jpg', alt: 'Curated interior design — DRAW Studio Mumbai' },
 ];
 

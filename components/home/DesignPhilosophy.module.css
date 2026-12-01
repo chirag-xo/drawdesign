@@ -28,7 +28,7 @@
 .inner {
   position: relative;
   z-index: 1;
-  max-width: 1400px;
+  max-width: var(--container);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -164,19 +164,45 @@
     letter-spacing: 0.16em;
   }
 
-  /* Keep quote on one line as long as possible */
+  /* Keep quote on one line on tablet/desktop */
   .staticPart {
+    display: inline;
     white-space: nowrap;
+  }
+
+  .dynamicWord {
+    display: inline-block;
   }
 }
 
-@media (max-width: 600px) {
+/* ── Mobile Overrides (<= 767px, covers 320px - 425px) ── */
+@media (max-width: 767px) {
   .section {
-    padding-top: clamp(80px, 18vw, 120px);
-    padding-bottom: clamp(80px, 18vw, 120px);
+    padding-top: clamp(70px, 16vw, 110px);
+    padding-bottom: clamp(70px, 16vw, 110px);
   }
 
+  .quote {
+    font-size: clamp(24px, 6.8vw, 36px);
+    line-height: 1.25;
+  }
+
+  /* Force static text to first line and dynamic word to second line to prevent recurring layout shifting */
   .staticPart {
-    white-space: normal;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .dynamicWord {
+    display: block;
+    white-space: nowrap;
+    min-height: 1.25em; /* Preserves line height even when word is fully deleted during animation */
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .quote {
+    font-size: 21px;
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
@@ -30,6 +30,17 @@ export default function SelectedWorks({
     year: p.year,
     slug: p.slug,
   }));
+
+  // Preload all project images on mount
+  useEffect(() => {
+    selectedProjects.forEach((p) => {
+      if (p.src && typeof window !== 'undefined') {
+        const img = new window.Image();
+        img.src = p.src;
+      }
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalProjects = selectedProjects.length;
   const inactiveCount = Math.max(0, totalProjects - 1);
@@ -235,8 +246,10 @@ export default function SelectedWorks({
                   src={project.src}
                   alt={project.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 36rem"
-                  priority={index < 2}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  quality={90}
+                  priority
+                  loading="eager"
                   style={{
                     objectFit: 'cover',
                     display: 'block',
@@ -420,8 +433,10 @@ export default function SelectedWorks({
                       src={project.src}
                       alt={project.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 36rem"
-                      priority={index < 2}
+                      sizes="100vw"
+                      quality={90}
+                      priority
+                      loading="eager"
                       style={{
                         objectFit: 'cover',
                         display: 'block',

@@ -23,6 +23,10 @@ import type {
   StrapiCollectionResponse,
   StrapiBlog,
   StrapiProject,
+  StrapiTestimonial,
+  StrapiFAQ,
+  StrapiTeamMember,
+  StrapiMediaItem,
 } from '@/types/strapi';
 
 // ---------------------------------------------------------------------------
@@ -38,6 +42,10 @@ const STRAPI_URL =
   process.env.STRAPI_URL ||
   process.env.NEXT_PUBLIC_STRAPI_URL ||
   'http://localhost:1337';
+
+const IS_DEV = process.env.NODE_ENV === 'development';
+const REVALIDATE_SHORT = IS_DEV ? 0 : 60;
+const REVALIDATE_LONG = IS_DEV ? 0 : 300;
 
 // ---------------------------------------------------------------------------
 // Internal fetch helper
@@ -59,6 +67,9 @@ async function strapiGet<T>(
     res = await fetch(url, {
       headers: {
         'Content-Type': 'application/json',
+        ...(process.env.STRAPI_API_TOKEN
+          ? { Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}` }
+          : {}),
       },
       ...init,
     });
@@ -84,14 +95,14 @@ async function strapiGet<T>(
 
 /**
  * Fetch all published blog entries from Strapi.
- * Caching: ISR revalidate every 60 seconds.
+ * Caching: ISR revalidate every 60 seconds (instant in dev).
  */
 export async function getBlogs(): Promise<
   StrapiCollectionResponse<StrapiBlog>
 > {
   return strapiGet<StrapiCollectionResponse<StrapiBlog>>(
-    '/api/blogs?populate=*',
-    { next: { revalidate: 60 } }
+    '/api/blogs?populate=*&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
   );
 }
 
@@ -104,7 +115,7 @@ export async function getBlogBySlug(
 ): Promise<StrapiBlog | null> {
   const response = await strapiGet<StrapiCollectionResponse<StrapiBlog>>(
     `/api/blogs?filters[Slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
-    { next: { revalidate: 300 } }
+    { next: { revalidate: REVALIDATE_LONG } }
   );
 
   if (!response.data || response.data.length === 0) {
@@ -122,8 +133,8 @@ export async function getProjects(): Promise<
   StrapiCollectionResponse<StrapiProject>
 > {
   return strapiGet<StrapiCollectionResponse<StrapiProject>>(
-    '/api/projects?sort=DisplayOrder:asc&populate=*',
-    { next: { revalidate: 60 } }
+    '/api/projects?sort=DisplayOrder:asc&populate=*&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
   );
 }
 
@@ -136,7 +147,7 @@ export async function getProjectBySlug(
 ): Promise<StrapiProject | null> {
   const response = await strapiGet<StrapiCollectionResponse<StrapiProject>>(
     `/api/projects?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
-    { next: { revalidate: 300 } }
+    { next: { revalidate: REVALIDATE_SHORT } }
   );
 
   if (!response.data || response.data.length === 0) {
@@ -154,8 +165,8 @@ export async function getSelectedProjects(): Promise<
   StrapiCollectionResponse<StrapiProject>
 > {
   return strapiGet<StrapiCollectionResponse<StrapiProject>>(
-    '/api/projects?filters[ShowInSelectedWork][$eq]=true&sort=SelectedOrder:asc&populate=*',
-    { next: { revalidate: 60 } }
+    '/api/projects?filters[ShowInSelectedWork][$eq]=true&sort=SelectedOrder:asc&populate=*&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
   );
 }
 
@@ -167,7 +178,59 @@ export async function getFeaturedProjects(): Promise<
   StrapiCollectionResponse<StrapiProject>
 > {
   return strapiGet<StrapiCollectionResponse<StrapiProject>>(
-    '/api/projects?filters[ShowInFeaturedProject][$eq]=true&sort=FeaturedOrder:asc&populate=*',
-    { next: { revalidate: 60 } }
+    '/api/projects?filters[ShowInFeaturedProject][$eq]=true&sort=FeaturedOrder:asc&populate=*&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
+  );
+}
+
+/**
+ * Fetch all published testimonials from Strapi.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getTestimonials(): Promise<
+  StrapiCollectionResponse<StrapiTestimonial>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiTestimonial>>(
+    '/api/testimonials?populate[project][populate]=*&sort=DisplayOrder:asc&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
+  );
+}
+
+/**
+ * Fetch all published FAQs from Strapi.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getFAQs(): Promise<
+  StrapiCollectionResponse<StrapiFAQ>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiFAQ>>(
+    '/api/faqs?populate=*&sort=DisplayOrder:asc&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
+  );
+}
+
+/**
+ * Fetch all published team members from Strapi.
+ * Caching: ISR revalidate every 60 seconds.
+ */
+export async function getTeamMembers(): Promise<
+  StrapiCollectionResponse<StrapiTeamMember>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiTeamMember>>(
+    '/api/team-members?populate=*&sort=DisplayOrder:asc&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
+  );
+}
+
+/**
+ * Fetch all published media items from Strapi.
+ * Caching: ISR revalidate every 60 seconds (instant in dev).
+ */
+export async function getMediaItems(): Promise<
+  StrapiCollectionResponse<StrapiMediaItem>
+> {
+  return strapiGet<StrapiCollectionResponse<StrapiMediaItem>>(
+    '/api/media-items?populate=*&sort=DisplayOrder:asc&pagination[pageSize]=100',
+    { next: { revalidate: REVALIDATE_SHORT } }
   );
 }

@@ -6,7 +6,7 @@
 }
 
 .header {
-  max-width: var(--max-width);
+  max-width: var(--container);
   margin: 0 auto 64px auto;
   padding: 0 var(--gutter);
 }
@@ -30,21 +30,62 @@
   font-weight: 300;
 }
 
-
-/* Marquee Container with Edge Masks */
+/* Continuous Infinite Marquee Container */
 .marqueeContainer {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 40px 0;
-  cursor: grab;
+  display: flex;
+  user-select: none;
+  padding: 20px 0 40px;
+  cursor: default;
+  /* Luxury gradient mask for fading edges */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
 }
 
+/* Pause on hover on desktop */
+@media (hover: hover) {
+  .marqueeContainer:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+/* Pause on active touch / hold on mobile */
+.marqueeContainer:active .track {
+  animation-play-state: paused;
+}
+
+/* Infinite Marquee Track */
 .track {
   display: flex;
-  gap: 40px;
-  width: max-content;
-  align-items: center;
+  align-items: stretch;
+  gap: 36px;
+  flex-shrink: 0;
+  padding-right: 36px; /* Must match gap for seamless infinite repetition */
+  animation: marquee 52s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* Base Card Style */
@@ -52,12 +93,13 @@
   flex-shrink: 0;
   border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
 
 .card:hover {
-  transform: scale(1.02);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
 }
 
 /* Image Card */
@@ -73,7 +115,7 @@
 }
 
 .card:hover .image {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
 .imageOverlay {
@@ -97,11 +139,11 @@
 /* Quote Card */
 .quoteCard {
   width: 480px;
-  padding: 60px;
+  padding: 50px 44px;
   background: #f8f8f8;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
@@ -135,6 +177,7 @@
   text-transform: uppercase;
 }
 
+/* ── Mobile Overrides ── */
 @media (max-width: 768px) {
   .section {
     padding: 60px 0;
@@ -143,47 +186,46 @@
   .header {
     margin-bottom: 32px;
   }
-  
-  .marqueeContainer.mobileScroll {
-    overflow-x: auto;
-    cursor: default;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding: 20px 0;
-    scrollbar-width: none;
-    display: block;
-    width: 100%;
+
+  .marqueeContainer {
+    padding: 10px 0 20px;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 2%,
+      black 98%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 2%,
+      black 98%,
+      transparent 100%
+    );
   }
 
-  .marqueeContainer.mobileScroll::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobileScroll .track {
-    width: max-content;
-    display: flex;
-    padding: 0 30px; /* Match card offset for perfect centering */
-    gap: 16px;
-  }
-
-  .mobileScroll .card {
-    scroll-snap-align: center;
-    width: calc(100vw - 60px);
-    max-width: 380px;
-    margin: 0;
-    flex-shrink: 0;
+  .track {
+    gap: 18px;
+    padding-right: 18px;
+    animation-duration: 38s;
   }
 
   .quoteCard {
-    padding: 30px 24px;
-    min-height: auto;
-    height: 100%;
+    width: min(340px, 86vw);
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+
+  .imageCard {
+    width: min(280px, 75vw);
+    border-radius: 16px;
   }
 
   .quoteText {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.5;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .author {
@@ -195,8 +237,8 @@
   }
 }
 
-/* ── Tablet Overrides (768px–1024px) ─────────────────── */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* ── Tablet Overrides (769px–1024px) ── */
+@media (min-width: 769px) and (max-width: 1024px) {
   .section {
     padding: 80px 0;
   }
@@ -205,42 +247,18 @@
     margin-bottom: 48px;
   }
 
-  /* Slightly reduce card sizes for tablet viewport */
+  .track {
+    gap: 28px;
+    padding-right: 28px;
+    animation-duration: 46s;
+  }
+
   .imageCard {
-    width: 300px;
+    width: 320px;
   }
 
   .quoteCard {
-    width: 380px;
-    padding: 40px;
-  }
-
-  /* Enable smooth touch scrolling with momentum */
-  .marqueeContainer {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    cursor: default;
-    /* Pause auto-scroll animation on touch devices — let user drag */
-  }
-
-  /* Scroll snap for discrete card stops */
-  .track {
-    scroll-snap-type: x mandatory;
-  }
-
-  .card {
-    scroll-snap-align: start;
-  }
-
-  /* Touch: active scale instead of hover */
-  .card:active {
-    transform: scale(1.01);
-  }
-
-  /* Reduce gap for tighter feel on 768px+ */
-  .track {
-    gap: 28px;
+    width: 420px;
+    padding: 40px 36px;
   }
 }
-

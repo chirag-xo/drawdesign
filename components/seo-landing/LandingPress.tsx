@@ -33,7 +33,19 @@ const pressItems = [
   }
 ];
 
-export default function LandingPress() {
+interface PressItem {
+  publication: string;
+  date: string;
+  title: string;
+  link: string;
+}
+
+export default function LandingPress({
+  items = pressItems,
+}: {
+  items?: PressItem[];
+}) {
+  const displayItems = items.length > 0 ? items : pressItems;
   return (
     <section className={styles.section}>
       <div className={styles.container}>
@@ -45,7 +57,7 @@ export default function LandingPress() {
         </div>
 
         <div className={styles.list}>
-          {pressItems.map((item, i) => (
+          {displayItems.map((item, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}

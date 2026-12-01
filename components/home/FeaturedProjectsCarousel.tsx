@@ -136,6 +136,17 @@ export default function FeaturedProjectsCarousel({
 
   useEffect(() => { positionCards(current); }, [isMobile, isTablet, containerW, current, positionCards]);
 
+  // Preload all carousel project images on mount for instant transitions
+  useEffect(() => {
+    projects.forEach((p) => {
+      const src = p.img || p.gallery?.[0];
+      if (src && typeof window !== 'undefined') {
+        const img = new window.Image();
+        img.src = src;
+      }
+    });
+  }, [projects]);
+
   const startKenBurns = useCallback((activeIndex: number) => {
     if (TOTAL === 0) return;
     if (kenBurnsRef.current) kenBurnsRef.current.kill();
@@ -376,10 +387,11 @@ export default function FeaturedProjectsCarousel({
                 >
                   <ImageReveal style={{ width: '100%', height: '100%' }}>
                     <Image
-                      src={project.gallery[1] || project.img}
+                      src={project.img || project.gallery[0] || '/placeholder.jpg'}
                       alt={project.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 680px, 1060px"
+                      quality={90}
                       priority={index < 3}
                       style={{
                         objectFit: 'cover',

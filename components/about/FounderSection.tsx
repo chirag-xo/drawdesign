@@ -12,24 +12,43 @@ gsap.registerPlugin(ScrollTrigger);
 
 // ... (founders data remains same)
 
-const founders = [
+interface Founder {
+  id: string;
+  name: string;
+  role: string;
+  bio: string[];
+  image: string;
+  width: number;
+  height: number;
+  quote?: string;
+  signature?: boolean;
+}
+
+const founders: Founder[] = [
   {
     id: '01',
-    name: "Ananya Sharma",
-    role: "Founding Principal",
-    description: "Trained at the Architectural Association, London. Believes that great interiors are discovered, not designed. Her approach is rooted in the dialogue between natural light and raw materials.",
-    quote: "Design is not what we add, but what we allow to emerge.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1200&q=85",
-    signature: "/images/signature1.svg"
+    name: "Ar. Bhanu Kharbanda",
+    role: "DESIGN DIRECTOR - FOUNDER",
+    bio: [
+      "For most of his design career, Bhanu Kharbanda has practiced at the intersection of the large projects and the small sustainable residences. He has succeeded in bringing a design sensibility characteristic of boutique firms to a broad portfolio of significant works.",
+      "As a keen enthusiast, he has brought recognition through his extensive participation in prestigious workshops and collaborations. He has amassed a varied portfolio of national and international work encompassing, large architecturally significant projects and winning several competitions.",
+      "His uncompromising desire to work on and execute projects that push convention has resulted in recognitions and extensive publication coverage of our projects."
+    ],
+    image: "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967154/Founder_Bhanu_Kharbanda_e0ec64f899.png",
+    width: 1196,
+    height: 1196,
   },
   {
     id: '02',
-    name: "Vikram Nair",
-    role: "Design Lead",
-    description: "Former partner at a Milan studio. Specialises in material research and spatial sequencing with an emphasis on sensory experience. He views every project as a sequence of curated moments.",
-    quote: "A space should not just be seen; it should be felt through the soles of your feet.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=1200&q=85",
-    signature: "/images/signature2.svg"
+    name: "Ar. Saurabh Kathoria",
+    role: "PRINCIPAL ARCHITECT, CO-FOUNDER",
+    bio: [
+      "His passion for advancing innovations in both design and care delivery is evidenced in our projects. His multidisciplinary abilities allow him to lead complex teams in the execution of projects from conceptual design through project completion. He has the ability to combine experimental design with a mature resolution of pragmatic requirements, along with a high degree of technical expertise.",
+      "Beyond his technical prowess, Saurabh understands clients’ vision and tempers concept with a realistic sense of client needs and pragmatic details needed to execute the complexity of the design, not just to focus solely on design but also how to make design translate into a successful built project."
+    ],
+    image: "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967155/Founder_Saurabh_Kathoria_d81dd7c4a6.png",
+    width: 1033,
+    height: 906,
   }
 ];
 
@@ -45,75 +64,39 @@ export default function FounderSection() {
   const rowsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useGSAP(() => {
-    rowsRef.current.forEach((row, index) => {
+    rowsRef.current.forEach((row) => {
       if (!row) return;
 
-      const mask = row.querySelector(`.${styles.imageMask}`);
-      const image = row.querySelector(`.${styles.founderImage}`);
-      const otherText = row.querySelectorAll(`.${styles.role}, .${styles.description}, .${styles.quote}, .${styles.signature}`);
+      const imageWrapper = row.querySelector(`.${styles.imageWrapper}`);
+      const otherText = row.querySelectorAll(`.${styles.role}, .${styles.name}, .${styles.description}, .${styles.quote}, .${styles.signature}`);
 
-      // Initial States
-      gsap.set(image, {
-        scale: 1.15,
-        yPercent: index % 2 === 0 ? 20 : -20,
-        opacity: 0,
-        filter: 'blur(15px)'
-      });
-
-      gsap.set(mask, {
-        yPercent: index % 2 === 0 ? 100 : -100
-      });
-
-      gsap.set([...Array.from(otherText)], {
-        y: 40,
-        opacity: 0
-      });
-
-      // Timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: row,
-          start: "top 90%", // Reveal earlier
+          start: "top 85%",
           toggleActions: "play none none none"
         }
       });
 
-      // Image Mask Animation (Roll Reveal)
-      tl.to(mask, {
-        yPercent: 0,
-        duration: 1.2,
-        ease: "power4.out"
-      });
+      if (imageWrapper) {
+        tl.from(imageWrapper, {
+          y: 30,
+          opacity: 0,
+          filter: 'blur(8px)',
+          duration: 1.1,
+          ease: "power3.out"
+        });
+      }
 
-      // Image Content Animation
-      tl.to(image, {
-        yPercent: 0,
-        opacity: 1,
-        scale: 1,
-        filter: 'blur(0px)',
-        duration: 1.4,
-        ease: "power3.out"
-      }, "-=1");
-
-      // Other text elements staggered
-      tl.to(otherText, {
-        y: 0,
-        opacity: 1,
-        stagger: 0.15,
-        duration: 0.8,
-        ease: "power3.out"
-      }, "-=0.6");
-
-      // Optional Parallax
-      gsap.to(image, {
-        y: -40,
-        scrollTrigger: {
-          trigger: row,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true
-        }
-      });
+      if (otherText.length > 0) {
+        tl.from(otherText, {
+          y: 30,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: "power3.out"
+        }, "-=0.6");
+      }
     });
   }, { scope: sectionRef });
 
@@ -139,18 +122,14 @@ export default function FounderSection() {
             {/* Image Block */}
             <div className={styles.imageBlock}>
               <div className={styles.imageWrapper}>
-                <div className={styles.imageMask}>
-                  <div className={styles.founderImage}>
-                    <Image
-                      src={founder.image}
-                      alt={founder.name}
-                      fill
-                      className={styles.actualImage}
-                      sizes="(max-width: 1400px) 60vw, 800px"
-                      priority={index === 0}
-                    />
-                  </div>
-                </div>
+                <Image
+                  src={founder.image}
+                  alt={founder.name}
+                  width={founder.width}
+                  height={founder.height}
+                  className={styles.actualImage}
+                  priority={index === 0}
+                />
               </div>
             </div>
 
@@ -161,13 +140,23 @@ export default function FounderSection() {
                 <AnimatedHeading className={styles.name}>
                   {founder.name}
                 </AnimatedHeading>
-                <p className={styles.description}>{founder.description}</p>
-                <blockquote className={styles.quote}>
-                  {founder.quote}
-                </blockquote>
-                <div className={styles.signature}>
-                  <SignaturePlaceholder />
+                <div className={styles.bioWrapper}>
+                  {founder.bio.map((paragraph, pIdx) => (
+                    <p key={pIdx} className={styles.description}>
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
+                {founder.quote && (
+                  <blockquote className={styles.quote}>
+                    {founder.quote}
+                  </blockquote>
+                )}
+                {founder.signature && (
+                  <div className={styles.signature}>
+                    <SignaturePlaceholder />
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AnimatedHeading from "../animations/AnimatedHeading";
+import { BlocksRenderer, type BlocksContent } from '@strapi/blocks-react-renderer';
+import type { FAQ } from '@/types/faq';
 import styles from "./FaqSection.module.css";
+
+// Register ScrollTrigger plugin
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 // Internal Plus icon component
 const Plus = ({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) => (
@@ -25,41 +32,9 @@ const Plus = ({ className, strokeWidth = 1.5 }: { className?: string; strokeWidt
   </svg>
 );
 
-const faqs = [
-  {
-    q: 'What kinds of projects do you typically take on?',
-    a: 'We work across high-end residences, hospitality, and select commercial interiors where detail, proportion, and material longevity matter deeply.',
-  },
-  {
-    q: 'Do you handle both architecture and interiors?',
-    a: 'Yes. Depending on the brief, we lead full architectural coordination, interior design, detailing, and site review through completion.',
-  },
-  {
-    q: 'How early should we involve the studio?',
-    a: 'Ideally at the beginning. Early collaboration gives us room to shape spatial logic, light, circulation, and construction strategy with far more clarity.',
-  },
-  {
-    q: 'Can the process work for clients outside Mumbai?',
-    a: 'Absolutely. We structure communication, site visits, and consultant coordination to work smoothly across cities and international time zones.',
-  },
-  {
-    q: 'What is the typical timeline for a complete residential interior?',
-    a: 'Timelines vary by scale, but generally, a full project takes between 6 to 10 months from the initial discovery phase to the final handover.',
-  },
-  {
-    q: 'Do you help with sourcing bespoke furniture and art?',
-    a: 'Yes. We curate and source everything from vintage furniture to custom-built joinery and art pieces, ensuring they integrate seamlessly into the overall spatial narrative.',
-  },
-  {
-    q: 'How do you approach sustainability and material health?',
-    a: 'We prioritize longevity over trends. This means selecting natural, low-impact materials that age gracefully and contribute to a healthy interior environment.',
-  },
-];
-
-
 interface FaqItemProps {
   question: string;
-  answer: string;
+  answer: BlocksContent;
   isOpen: boolean;
   onToggle: () => void;
 }
@@ -93,22 +68,28 @@ const FaqItem = ({ question, answer, isOpen, onToggle }: FaqItemProps) => {
         style={{ height: `${height}px` }}
       >
         <div ref={contentRef} className={styles.contentInner}>
-          <p className={`${styles.answer} ${isOpen ? styles.answerVisible : styles.answerHidden}`}>
-            {answer}
-          </p>
+          <div className={`${styles.answer} ${isOpen ? styles.answerVisible : styles.answerHidden}`}>
+            <BlocksRenderer content={answer} />
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-export default function FaqSection() {
+interface FaqSectionProps {
+  faqs: FAQ[];
+}
+
+export default function FaqSection({ faqs }: FaqSectionProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+    if (!faqs || faqs.length === 0) return;
+
     const items = listRef.current?.querySelectorAll("[data-faq-item]");
     if (!items) return;
 
@@ -127,7 +108,9 @@ export default function FaqSection() {
         },
       }
     );
-  }, []);
+  }, [faqs]);
+
+  if (!faqs || faqs.length === 0) return null;
 
   return (
     <section id="faq" className={styles.section}>
@@ -160,10 +143,10 @@ export default function FaqSection() {
           {/* RIGHT — Accordion */}
           <div ref={listRef} className={styles.list}>
             {faqs.map((faq, i) => (
-              <div key={i} data-faq-item className={styles.listItem} style={{ opacity: 0 }}>
+              <div key={faq.id} data-faq-item className={styles.listItem} style={{ opacity: 0 }}>
                 <FaqItem
-                  question={faq.q}
-                  answer={faq.a}
+                  question={faq.question}
+                  answer={faq.answer}
                   isOpen={openIndex === i}
                   onToggle={() => setOpenIndex(openIndex === i ? null : i)}
                 />
@@ -175,4 +158,3 @@ export default function FaqSection() {
     </section>
   );
 }
-

@@ -11,6 +11,12 @@ import Testimonials from '@/components/home/Testimonials';
 import RecentJournal from '@/components/seo-landing/RecentJournal';
 import FaqSection from '@/components/home/FaqSection';
 import SeoFooterCTA from '@/components/seo-landing/SeoFooterCTA';
+import { getSelectedProjects, getTestimonials, getBlogs, getFAQs, getMediaItems } from '@/lib/strapi';
+import { mapProjectsToProjects } from '@/lib/mappers/projectMapper';
+import { mapTestimonialsToTestimonials } from '@/lib/mappers/testimonialMapper';
+import { mapBlogsToJournalPosts } from '@/lib/mappers/blogMapper';
+import { mapFAQsToFAQs } from '@/lib/mappers/faqMapper';
+import { mapMediaItemsToMediaItems } from '@/lib/mappers/mediaMapper';
 
 export const metadata: Metadata = {
   title: 'Interior Designer in Mumbai | DRAW Studio',
@@ -33,7 +39,44 @@ export const metadata: Metadata = {
   },
 };
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const selectedResponse = await getSelectedProjects();
+  const selectedProjects = mapProjectsToProjects(selectedResponse.data || []);
+
+  const testimonialsResponse = await getTestimonials();
+  const allTestimonials = mapTestimonialsToTestimonials(testimonialsResponse.data || []);
+  const featuredTestimonials = allTestimonials
+    .filter((t) => t.featured === true)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const blogsResponse = await getBlogs();
+  const allBlogs = mapBlogsToJournalPosts(blogsResponse.data || []);
+  const recentBlogs = allBlogs
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 3);
+
+  const faqsResponse = await getFAQs();
+  const allFaqs = mapFAQsToFAQs(faqsResponse.data || []);
+  const featuredFaqs = allFaqs
+    .filter((f) => f.featured === true)
+    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+
+  let pressItems: any[] | undefined = undefined;
+  try {
+    const mediaResponse = await getMediaItems();
+    if (mediaResponse?.data && mediaResponse.data.length > 0) {
+      const allMedia = mapMediaItemsToMediaItems(mediaResponse.data);
+      pressItems = allMedia.map((m) => ({
+        publication: m.source,
+        date: m.date,
+        title: m.title,
+        link: m.link,
+      }));
+    }
+  } catch (err) {
+    console.warn('Using fallback for LandingPress:', err);
+  }
+
   return (
     <>
       {/* JSON-LD Schema for SEO / AEO */}
@@ -81,22 +124,22 @@ export default function LandingPage() {
         <ServicesCarousel />
 
         {/* Section 6 — Featured Projects (SelectedWorks with custom heading) */}
-        <SelectedWorks heading="Featured Projects" />
+        <SelectedWorks heading="Featured Projects" projects={selectedProjects} />
 
         {/* Section 7 — Founder */}
         <LandingFounder />
 
         {/* Section 8 — Press & Articles */}
-        <LandingPress />
+        <LandingPress items={pressItems} />
 
         {/* Section 9 — Testimonials */}
-        <Testimonials />
+        <Testimonials testimonials={featuredTestimonials} />
 
         {/* Section 10 — Blog/Journal (top 3) */}
-        <RecentJournal />
+        <RecentJournal posts={recentBlogs} />
 
         {/* Section 11 — FAQ (high AEO value) */}
-        <FaqSection />
+        <FaqSection faqs={featuredFaqs} />
 
         {/* Section 12 — Final CTA */}
         <SeoFooterCTA />

@@ -296,6 +296,16 @@
   color: rgba(242, 242, 242, 0.3);
 }
 
+.creditLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.creditLink:hover {
+  color: rgba(242, 242, 242, 0.7);
+}
+
 /* ── Tablet & Mobile Overrides (<= 968px) ─────────────────── */
 @media (max-width: 968px) {
   /* Reduce tall CTA band */

@@ -5,7 +5,7 @@
 }
 
 .journalHeader {
-  padding: 120px 4% 40px;
+  padding: 120px var(--gutter) 40px;
   max-width: var(--container);
   margin: 0 auto;
   text-align: center;
@@ -28,7 +28,7 @@
 
 /* Featured Section */
 .featuredSection {
-  padding: 0 4% 80px;
+  padding: 0 var(--gutter) 80px;
 }
 
 .featuredHero {
@@ -123,7 +123,7 @@
 
 /* Filters & Heading */
 .filtersSection {
-  padding: 0 4% 60px;
+  padding: 0 var(--gutter) 60px;
 }
 
 .blogHeader {
@@ -223,7 +223,7 @@
 
 /* Grid */
 .gridContainer {
-  padding: 0 4%;
+  padding: 0 var(--gutter);
 }
 
 .grid {
@@ -428,7 +428,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 4%;
+  padding: 120px var(--gutter);
   min-height: 40vh;
 }
 

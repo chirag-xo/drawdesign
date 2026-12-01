@@ -27,6 +27,16 @@ function AllProjectsPanel({ originX, originY, onClose, projects }: Props) {
     ? projects
     : projects.filter((p) => p.category === activeCategory);
 
+  // Preload all project images when panel opens
+  useEffect(() => {
+    projects.forEach((p) => {
+      if (p.img && typeof window !== 'undefined') {
+        const img = new window.Image();
+        img.src = p.img;
+      }
+    });
+  }, [projects]);
+
   useEffect(() => {
     // Pause Lenis
     if ((window as any).lenis) (window as any).lenis.stop();
@@ -317,7 +327,8 @@ function AllProjectsPanel({ originX, originY, onClose, projects }: Props) {
                         src={project.img}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                        loading="eager"
                         style={{
                           objectFit: 'cover',
                           display: 'block',

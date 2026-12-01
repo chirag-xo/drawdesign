@@ -60,7 +60,7 @@ function formatDate(isoDate: string): string {
 /**
  * Resolve the best available image URL from a Strapi media object.
  *
- * Priority: large format → original → placeholder
+ * Priority: original full resolution → large format → placeholder
  *
  * Handles all cases:
  *   - null media object         → '/placeholder.jpg'
@@ -68,23 +68,34 @@ function formatDate(isoDate: string): string {
  *   - relative path             → prefixed with STRAPI_URL
  *   - already absolute URL      → returned as-is (CDN / S3 / etc.)
  *   - empty string on format url→ falls back via || (not ??)
- *
- * Uses || not ?? for URL fallback:
- *   ?? only guards null/undefined — an empty string passes through.
- *   || guards null, undefined, AND empty string.
  */
+/**
+ * Optimize Cloudinary URLs with auto-format, auto-quality, and responsive width.
+ * Transforms massive RAW camera files (e.g. 9504x6336, 9.1MB) into lightweight WebP/AVIF (< 450KB)
+ * served instantly in milliseconds from Cloudinary's worldwide edge CDN.
+ */
+export function optimizeCloudinaryUrl(url: string, width = 2400): string {
+  if (!url || typeof url !== 'string' || !url.includes('res.cloudinary.com')) {
+    return url;
+  }
+  // Avoid duplicating transformations if already present
+  if (url.includes('/upload/f_auto') || url.includes('/upload/q_auto') || url.includes('/upload/w_')) {
+    return url;
+  }
+  return url.replace('/upload/', `/upload/f_auto,q_auto,w_${width}/`);
+}
+
 export function getImageUrl(media: StrapiMedia | null | undefined): string {
   if (!media) return '/placeholder.jpg';
 
-  // Prefer the large format for better quality; fall back to original.
-  // Use || so that an empty string also triggers the fallback.
-  const rawUrl = media.formats?.large?.url || media.url;
+  // Prefer original full resolution image for crisp HD/4K display; fall back to large format.
+  const rawUrl = media.url || media.formats?.large?.url;
 
   if (!rawUrl) return '/placeholder.jpg';
 
-  // Already absolute (e.g. S3, Cloudinary, CDN) — return unchanged.
+  // Already absolute (e.g. S3, Cloudinary, CDN) — apply Cloudinary edge optimization
   if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
-    return rawUrl;
+    return optimizeCloudinaryUrl(rawUrl);
   }
 
   // Relative Strapi path — prefix with environment-configured base URL.

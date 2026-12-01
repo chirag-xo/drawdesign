@@ -5,14 +5,19 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { supportingTeam } from '@/data/supporting-team';
+import { supportingTeam, type SupportingMember } from '@/data/supporting-team';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import styles from './SupportingTeam.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SupportingTeam() {
+interface SupportingTeamProps {
+  members?: SupportingMember[];
+}
+
+export default function SupportingTeam({ members = supportingTeam }: SupportingTeamProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const teamList = members && members.length > 0 ? members : supportingTeam;
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -50,7 +55,7 @@ export default function SupportingTeam() {
         </div>
 
         <div className={styles.teamGrid}>
-          {supportingTeam.map((member) => (
+          {teamList.map((member) => (
             <div 
               key={member.id} 
               className={styles.teamCard}

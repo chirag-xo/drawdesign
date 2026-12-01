@@ -208,7 +208,17 @@ export default function Footer() {
 
         <div className={styles.barBottom}>
           <p className={styles.copyright}>© {new Date().getFullYear()} DRAW Studio. All rights reserved.</p>
-          <p className={styles.hours}>Designed &amp; Developed by -&nbsp;</p>
+          <p className={styles.hours}>
+            Designed &amp; Developed by -&nbsp;
+            <a
+              href="https://www.xovoindia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.creditLink}
+            >
+              X O V O
+            </a>
+          </p>
         </div>
       </div>
     </footer>

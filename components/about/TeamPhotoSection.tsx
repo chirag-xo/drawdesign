@@ -20,27 +20,30 @@ export default function TeamPhotoSection() {
 
     // Initial states for the mask reveal and image scale
     gsap.set(maskRef.current, { yPercent: 100 });
-    gsap.set(imageRef.current, { scale: 1.3 });
+    gsap.set(imageRef.current, { scale: 1.15 });
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top 85%", // Trigger when section is 15% into the viewport
-        toggleActions: "play none none none"
-      }
+        start: 'top 85%', // Trigger when section is 15% into the viewport
+        toggleActions: 'play none none none',
+      },
     });
 
     // Reveal mask upward while scaling image down to normal size
     tl.to(maskRef.current, {
       yPercent: 0,
       duration: 1.4,
-      ease: "power4.out"
-    }).to(imageRef.current, {
-      scale: 1,
-      duration: 2,
-      ease: "power3.out"
-    }, "-=1.4");
-
+      ease: 'power4.out',
+    }).to(
+      imageRef.current,
+      {
+        scale: 1,
+        duration: 1.8,
+        ease: 'power3.out',
+      },
+      '-=1.4'
+    );
   }, { scope: sectionRef });
 
   return (
@@ -52,16 +55,16 @@ export default function TeamPhotoSection() {
             A Collective Vision
           </AnimatedHeading>
         </div>
-        
+
         <div className={styles.imageWrapper}>
           <div ref={maskRef} className={styles.imageMask}>
             <Image
               ref={imageRef}
-              // Using a high-quality placeholder for the team photo until the client provides the actual one
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2850"
-              alt="Draw Studio Team Group Photo"
+              src="/About/collective-vision.jpg"
+              alt="Draw Studio Architectural and Design Team — A Collective Vision"
               fill
-              sizes="100vw"
+              sizes="(max-width: 768px) 100vw, 1400px"
+              priority
               className={styles.actualImage}
             />
           </div>

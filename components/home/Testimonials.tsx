@@ -1,201 +1,99 @@
 'use client';
 
 import Image from 'next/image';
-import { useGSAP } from '@gsap/react';
-import { gsap } from 'gsap';
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { testimonials } from '@/data/testimonials';
-import { featuredProjects } from '@/data/projects';
+import { useMemo } from 'react';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
+import type { Testimonial } from '@/types/testimonial';
 import styles from './Testimonials.module.css';
 
-// Horizontal loop helper for GSAP
-function horizontalLoop(items: HTMLElement[], config: any) {
-  let timeline = gsap.timeline({
-    repeat: config.repeat,
-    paused: config.paused,
-    defaults: { ease: 'none' },
-    onReverseComplete: () => {
-      timeline.totalTime(timeline.rawTime() + timeline.duration() * 100);
-    },
-  });
-
-  let totalWidth = 0;
-  let widths: number[] = [];
-  let xPercents: number[] = [];
-  let curIndex = 0;
-  let pixelsPerSecond = (config.speed || 1) * 100;
-  let snap = config.snap === false ? (v: any) => v : gsap.utils.snap(config.snap || 1);
-  let populateWidths = () => {
-    totalWidth = 0;
-    items.forEach((item, i) => {
-      widths[i] = parseFloat(gsap.getProperty(item, 'width', 'px') as string);
-      xPercents[i] = snap(
-        (parseFloat(gsap.getProperty(item, 'x', 'px') as string) / widths[i]) * 100 +
-        (gsap.getProperty(item, 'xPercent') as number)
-      );
-      totalWidth += widths[i];
-    });
-  };
-
-  populateWidths();
-
-  gsap.set(items, { xPercent: (i) => xPercents[i] });
-
-  let itemWidth: number;
-  let curX: number;
-  let distanceToStart: number;
-  let distanceToLoop: number;
-
-  items.forEach((item, i) => {
-    itemWidth = widths[i];
-    curX = (xPercents[i] / 100) * itemWidth;
-    distanceToStart = item.offsetLeft + curX;
-    distanceToLoop = distanceToStart + totalWidth;
-
-    timeline.to(
-      item,
-      {
-        xPercent: snap(((curX - totalWidth) / itemWidth) * 100),
-        duration: totalWidth / pixelsPerSecond,
-      },
-      0
-    ).fromTo(
-      item,
-      { xPercent: snap(((curX - totalWidth + totalWidth) / itemWidth) * 100) },
-      {
-        xPercent: snap((curX / itemWidth) * 100),
-        duration: totalWidth / pixelsPerSecond,
-        immediateRender: false,
-      },
-      totalWidth / pixelsPerSecond
-    );
-  });
-
-  timeline.progress(1).progress(0);
-
-  if (config.reversed) {
-    timeline.vars.onReverseComplete?.();
-    timeline.reverse();
-  }
-
-  return timeline;
+interface TestimonialsProps {
+  testimonials: Testimonial[];
 }
 
-export default function Testimonials() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+export default function Testimonials({ testimonials }: TestimonialsProps) {
+  // Combine testimonials (and project images if present) into items
+  const baseItems = useMemo(() => {
+    if (!testimonials || testimonials.length === 0) return [];
 
-  // Combine testimonials and project images for the marquee
-  const combinedItems = useMemo(() => {
-    const items = [];
-    const count = Math.max(testimonials.length, featuredProjects.length);
+    const items: Array<{ type: 'quote' | 'image'; data: any }> = [];
 
-    for (let i = 0; i < count; i++) {
-      const project = featuredProjects[i % featuredProjects.length];
-      items.push({ type: 'image', data: project });
-
-      const quote = testimonials[i % testimonials.length];
-      items.push({ type: 'quote', data: quote });
+    for (let i = 0; i < testimonials.length; i++) {
+      const t = testimonials[i];
+      if (t.project && (t.project.img || (t.project as any).image)) {
+        items.push({ type: 'image', data: t.project });
+      }
+      items.push({ type: 'quote', data: t });
     }
 
-    return [...items, ...items, ...items];
-  }, []);
+    // Ensure we have enough items in baseItems to exceed ultra-wide viewports comfortably
+    let list = [...items];
+    while (list.length < 6) {
+      list = [...list, ...items];
+    }
+    return list;
+  }, [testimonials]);
 
-  const [isMobile, setIsMobile] = useState(false);
+  if (!testimonials || testimonials.length === 0 || baseItems.length === 0) {
+    return null;
+  }
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const renderCard = (
+    item: { type: 'quote' | 'image'; data: any },
+    index: number,
+    trackPrefix: string
+  ) => {
+    if (item.type === 'image') {
+      const project = item.data;
+      const imgSrc = project.img || project.image;
+      if (!imgSrc) return null;
 
-  const displayItems = isMobile ? testimonials.map(t => ({ type: 'quote', data: t })) : combinedItems;
+      return (
+        <div
+          key={`${trackPrefix}-img-${index}`}
+          className={`${styles.card} ${styles.imageCard}`}
+        >
+          <Image
+            src={imgSrc}
+            alt={project.title || 'Project showcase'}
+            fill
+            className={styles.image}
+            sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 380px"
+          />
+          <div className={styles.imageOverlay} />
+          {project.title && (
+            <span className={styles.imageCaption}>{project.title}</span>
+          )}
+        </div>
+      );
+    }
 
+    const t = item.data;
+    // Highlight specific poetic keywords with the luxury accent serif if present
+    const quoteHtml = (t.quote || '')
+      .replace(/\bcalm\b/gi, '<span class="font-serif-accent">calm</span>')
+      .replace(/\bbalanced\b/gi, '<span class="font-serif-accent">balanced</span>')
+      .replace(/\bhonesty\b/gi, '<span class="font-serif-accent">honesty</span>')
+      .replace(/\beffortless\b/gi, '<span class="font-serif-accent">effortless</span>')
+      .replace(/\bsilence\b/gi, '<span class="font-serif-accent">silence</span>');
 
-
-  useGSAP(
-    () => {
-      if (isMobile) return;
-      if (!trackRef.current || !containerRef.current) return;
-
-
-      const items = gsap.utils.toArray<HTMLElement>(`.${styles.card}`, trackRef.current);
-
-      const loop = horizontalLoop(items, {
-        repeat: -1,
-        speed: 0.6, // Very slow for premium feel
-        paddingRight: 40,
-      });
-
-      const track = trackRef.current;
-      const container = containerRef.current;
-
-      let isDragging = false;
-      let startX = 0;
-      let startTime = 0;
-
-      // Pause on hover (only on desktop where hover makes sense)
-      const onMouseEnter = () => { if (!isDragging) loop.pause(); };
-      const onMouseLeave = () => { if (!isDragging) loop.play(); };
-      track.addEventListener('mouseenter', onMouseEnter);
-      track.addEventListener('mouseleave', onMouseLeave);
-
-      // Drag / Swipe logic
-      const onDown = (e: MouseEvent | TouchEvent) => {
-        isDragging = true;
-        loop.pause();
-        startX = e instanceof MouseEvent ? e.pageX : e.touches[0].pageX;
-        startTime = loop.totalTime();
-        // Prevent default only for mouse to avoid text selection
-        if (e instanceof MouseEvent) e.preventDefault();
-      };
-
-      const onMove = (e: MouseEvent | TouchEvent) => {
-        if (!isDragging) return;
-        const currentX = e instanceof MouseEvent ? e.pageX : e.touches[0].pageX;
-        const diffX = currentX - startX;
-        
-        // At speed 0.6, pixels per second is 60.
-        // Multiply by 1.2 for slightly more responsive drag tracking.
-        const timeOffset = (diffX / 60) * 1.2;
-        
-        let newTime = startTime - timeOffset;
-        if (newTime < 0) {
-          newTime += loop.duration() * 1000;
-        }
-        loop.totalTime(newTime);
-      };
-
-      const onUp = () => {
-        if (isDragging) {
-          isDragging = false;
-          loop.play();
-        }
-      };
-
-      container.addEventListener('mousedown', onDown);
-      container.addEventListener('touchstart', onDown, { passive: true });
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('touchmove', onMove, { passive: true });
-      window.addEventListener('mouseup', onUp);
-      window.addEventListener('touchend', onUp);
-
-      return () => {
-        loop.kill();
-        track.removeEventListener('mouseenter', onMouseEnter);
-        track.removeEventListener('mouseleave', onMouseLeave);
-        container.removeEventListener('mousedown', onDown);
-        container.removeEventListener('touchstart', onDown);
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('touchmove', onMove);
-        window.removeEventListener('mouseup', onUp);
-        window.removeEventListener('touchend', onUp);
-      };
-    },
-    { scope: containerRef, dependencies: [isMobile] }
-  );
+    return (
+      <div
+        key={`${trackPrefix}-quote-${index}`}
+        className={`${styles.card} ${styles.quoteCard}`}
+      >
+        <p
+          className={styles.quoteText}
+          dangerouslySetInnerHTML={{ __html: `“${quoteHtml}”` }}
+        />
+        <div className={styles.quoteMetadata}>
+          <p className={styles.author}>{t.name}</p>
+          <p className={styles.role}>
+            {[t.role, t.company].filter(Boolean).join(', ')}
+          </p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section className={styles.section} aria-labelledby="testimonials-heading">
@@ -206,57 +104,14 @@ export default function Testimonials() {
         </AnimatedHeading>
       </div>
 
-      <div 
-        key={isMobile ? 'mobile' : 'desktop'}
-        className={`${styles.marqueeContainer} ${isMobile ? styles.mobileScroll : ''}`} 
-        ref={containerRef}
-      >
-        <div className={styles.track} ref={trackRef}>
-          {displayItems.map((item, index) => {
-            if (item.type === 'image') {
-              const project = item.data as any; // Cast to bypass union property mismatch
-              return (
-                <div key={`img-${index}`} className={`${styles.card} ${styles.imageCard}`}>
-                  <Image
-                    src={project.img}
-                    alt={project.title}
-                    fill
-                    className={styles.image}
-                    sizes="380px"
-                  />
-                  <div className={styles.imageOverlay} />
-                  <span className={styles.imageCaption}>{project.title}</span>
-                </div>
-              );
-            } else {
-              const t = item.data as any; // Cast to bypass union property mismatch
-              // Specific emphasis words for the marquee
-              let quote = t.quote;
-              if (t.id === '01') {
-                quote = quote.replace('calm', '<span class="font-serif-accent">calm</span>')
-                  .replace('balanced', '<span class="font-serif-accent">balanced</span>');
-              } else if (t.id === '02') {
-                quote = quote.replace('honesty', '<span class="font-serif-accent">honesty</span>');
-              } else if (t.id === '03') {
-                quote = quote.replace('effortless', '<span class="font-serif-accent">effortless</span>');
-              } else if (t.id === '04') {
-                quote = quote.replace('silence', '<span class="font-serif-accent">silence</span>');
-              }
-
-              return (
-                <div key={`quote-${index}`} className={`${styles.card} ${styles.quoteCard}`}>
-                  <p
-                    className={styles.quoteText}
-                    dangerouslySetInnerHTML={{ __html: `“${quote}”` }}
-                  />
-                  <div className={styles.quoteMetadata}>
-                    <p className={styles.author}>{t.author}</p>
-                    <p className={styles.role}>{t.role}, {t.company}</p>
-                  </div>
-                </div>
-              );
-            }
-          })}
+      <div className={styles.marqueeContainer}>
+        {/* Track 1 */}
+        <div className={styles.track}>
+          {baseItems.map((item, index) => renderCard(item, index, 't1'))}
+        </div>
+        {/* Track 2 (Clone for seamless infinite marquee loop) */}
+        <div className={styles.track} aria-hidden="true">
+          {baseItems.map((item, index) => renderCard(item, index, 't2'))}
         </div>
       </div>
     </section>

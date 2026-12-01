@@ -7,7 +7,7 @@ import '@/styles/globals.css';
 import '@/styles/animations.css';
 
 export const metadata: Metadata = {
-  title: 'DRAW — Design Research Workshop | Architecture + Interior Design Studio',
+  title: 'DRAW - Design Research Workshop',
   description: 'DRAW is a Mumbai-based architecture and interior design studio. We create calm, precisely structured spaces shaped by proportion, light, and material.',
   keywords: 'architecture studio Mumbai, interior design India, luxury architecture, DRAW studio',
   openGraph: {

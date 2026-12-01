@@ -92,7 +92,8 @@
 }
 
 .sectionInner {
-  max-width: 800px;
+  width: 100%;
+  max-width: clamp(820px, 65vw, 960px);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -115,20 +116,24 @@
   margin: 0 auto;
   padding: var(--space-md) var(--gutter);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--col-gap);
 }
 
 .narrativeImage {
   position: relative;
-  aspect-ratio: 4/3;
   overflow: hidden;
   background: var(--color-bg-warm);
 }
 
-.narrativeImage.wide {
+.narrativeImage.fullWidth {
   grid-column: span 2;
-  aspect-ratio: 16/9;
+  aspect-ratio: 21 / 9;
+}
+
+.narrativeImage.splitWidth {
+  grid-column: span 1;
+  aspect-ratio: 4 / 5;
 }
 
 /* Back Button */
@@ -223,8 +228,10 @@
   .imageGrid {
     grid-template-columns: 1fr;
   }
-  .narrativeImage.wide {
+  .narrativeImage.fullWidth,
+  .narrativeImage.splitWidth {
     grid-column: span 1;
+    aspect-ratio: 4 / 3;
   }
   .materialGrid {
     display: grid;

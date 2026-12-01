@@ -8,171 +8,199 @@ export interface SupportingMember {
 
 export const supportingTeam: SupportingMember[] = [
   {
-    id: 's01',
-    name: 'Aditya Rao',
-    role: 'Junior Architect',
-    tagline: 'Detail-oriented designer with a passion for vernacular architecture.',
-    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80'
+    "id": "team-01",
+    "name": "Aman Sharma",
+    "role": "Sr. Architect & Project Lead",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967117/Team_1_Aman_sharma_Sr_Architect_and_Project_Lead_890b4d45bd.png"
   },
   {
-    id: 's02',
-    name: 'Riya Kapoor',
-    role: 'Visualizer',
-    tagline: 'Expert in light-simulation and atmosphere creation.',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80'
+    "id": "team-02",
+    "name": "Shalini",
+    "role": "Sr. Architect & Project Lead",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967118/Team_2_Shalini_Sr_Architect_and_Project_Lead_54940b06c0.png"
   },
   {
-    id: 's03',
-    name: 'Kabir Singh',
-    role: 'Project Coordinator',
-    tagline: 'Ensuring seamless execution between site and studio.',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80'
+    "id": "team-03",
+    "name": "Shubhi Bhatnagar",
+    "role": "Sr. Interior Designer & Project Lead",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967119/Team_3_Shubhi_Bhatnagar_Sr_Interior_Designer_and_Project_Lead_7ba0763572.png"
   },
   {
-    id: 's04',
-    name: 'Sneha Gupta',
-    role: 'Interior Designer',
-    tagline: 'Focused on soft-textures and human-centric spaces.',
-    image: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&q=80'
+    "id": "team-04",
+    "name": "Shreya Sharma",
+    "role": "Sr. Interior Designer & Project Lead",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967121/Team_4_Shreya_Sharma_Sr_Interior_Designer_and_Project_Lead_e0071f26fb.png"
   },
   {
-    id: 's05',
-    name: 'Arjun Mehta',
-    role: '3D Modeler',
-    tagline: 'Precision driven approach to complex geometries.',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80'
+    "id": "team-05",
+    "name": "Deepak Arora",
+    "role": "Sr. Interior Project Manager",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967123/Team_5_Deepak_Arora_Sr_Interior_Project_Manager_cc8c640ef6.png"
   },
   {
-    id: 's06',
-    name: 'Isha Khan',
-    role: 'Material Researcher',
-    tagline: 'Exploring the tactile limits of local stone and wood.',
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80'
+    "id": "team-06",
+    "name": "Khushal Negi",
+    "role": "Sr. Interior Project Manager",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967124/Team_6_Khushal_Negi_Sr_Interior_Project_Manager_ee57d1e261.png"
   },
   {
-    id: 's07',
-    name: 'Rohan Verma',
-    role: 'Junior Architect',
-    tagline: 'Bridging the gap between sketches and structure.',
-    image: 'https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=500&q=80'
+    "id": "team-07",
+    "name": "Narendra Kumar Panthri",
+    "role": "Sr. Architectural Technical Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967125/Team_7_Narendra_Kumar_Panthri_Sr_Architectural_Technical_Designer_a033f53c63.png"
   },
   {
-    id: 's08',
-    name: 'Maya Reddy',
-    role: 'Lighting Specialist',
-    tagline: 'Designing the intangible: how light shapes volume.',
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80'
+    "id": "team-08",
+    "name": "Naveen Mehta",
+    "role": "Sr. Architectural Technical Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967126/Team_8_Naveen_Mehta_SR_Architectural_Technical_Designer_98b569ddf3.png"
   },
   {
-    id: 's09',
-    name: 'Zane Ahmed',
-    role: 'Studio Assistant',
-    tagline: 'The glue that holds the workshop together.',
-    image: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=500&q=80'
+    "id": "team-09",
+    "name": "Himanshu Yadav",
+    "role": "Interior Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967128/Team_9_Himanshu_Yadav_Interior_Designer_caecad8f9d.png"
   },
   {
-    id: 's10',
-    name: 'Tara Malhotra',
-    role: 'Draftsperson',
-    tagline: 'Obsessed with the purity of a single line.',
-    image: 'https://images.unsplash.com/photo-1548142813-c348350df52b?w=500&q=80'
+    "id": "team-10",
+    "name": "Aman Yadav",
+    "role": "Junior Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967130/Team_10_Aman_Yadav_Junior_Designer_6515f8c306.png"
   },
   {
-    id: 's11',
-    name: 'Neil D’Souza',
-    role: 'Site Supervisor',
-    tagline: 'Quality control expert for high-end residential work.',
-    image: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=500&q=80'
+    "id": "team-11",
+    "name": "Krishnav",
+    "role": "Junior Architect",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967131/Team_11_Krishnav_Junior_Architect_1e971353c0.png"
   },
   {
-    id: 's12',
-    name: 'Zara Williams',
-    role: 'Furniture Designer',
-    tagline: 'Crafting objects that age as well as the architecture.',
-    image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80'
+    "id": "team-12",
+    "name": "Sushant",
+    "role": "Junior Architect",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967132/Team_12_Sushant_Junior_Architect_1581324b84.png"
   },
   {
-    id: 's13',
-    name: 'Dev Jha',
-    role: 'Landscape Architect',
-    tagline: 'Integrating nature into the built environment.',
-    image: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=500&q=80'
+    "id": "team-13",
+    "name": "Aswin Das",
+    "role": "Junior Architect",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967133/Team_13_Aswin_Das_Junior_Architect_18be6345a6.png"
   },
   {
-    id: 's14',
-    name: 'Kyra Shah',
-    role: 'Interior Designer',
-    tagline: 'Balancing heritage aesthetics with modern living.',
-    image: 'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=500&q=80'
+    "id": "team-14",
+    "name": "Yogesh Saini",
+    "role": "Junior Architect",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967135/Team_14_Yogesh_Saini_Junior_Architect_43958c9461.png"
   },
   {
-    id: 's15',
-    name: 'Omar Farooq',
-    role: 'Draftsperson',
-    tagline: 'Technical documentation specialist.',
-    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80'
+    "id": "team-15",
+    "name": "kshitij",
+    "role": "Junior Architect",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967136/Team_15_kshitij_Junior_Architect_c8707a95ce.png"
   },
   {
-    id: 's16',
-    name: 'Sia Kulkarni',
-    role: 'Graphic Designer',
-    tagline: 'Managing the visual identity of the studio.',
-    image: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=500&q=80'
+    "id": "team-16",
+    "name": "Md. Adnan",
+    "role": "3D Visualiser",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967137/Team_16_Md_Adnan_3d_Visualiser_9f90ab8ff4.png"
   },
   {
-    id: 's17',
-    name: 'Varun Joshi',
-    role: 'Junior Architect',
-    tagline: 'Sustainability research and implementation.',
-    image: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=500&q=80'
+    "id": "team-17",
+    "name": "Razak Khan",
+    "role": "3D Visualiser",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967139/Team_17_Razak_Khan_3d_Visualiser_d497b8fdbf.png"
   },
   {
-    id: 's18',
-    name: 'Nina Patel',
-    role: 'Stylist',
-    tagline: 'The final layer: curated objects and art.',
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80'
+    "id": "team-18",
+    "name": "Sameer saifi",
+    "role": "3D Visualiser",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967140/Team_18_Sameer_saifi_3d_Visualiser_ea791d8d99.png"
   },
   {
-    id: 's19',
-    name: 'Aryan Das',
-    role: 'BIM Coordinator',
-    tagline: 'Systemizing the design workflow.',
-    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80'
+    "id": "team-19",
+    "name": "Mayank Negi",
+    "role": "3D Visualiser",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967141/Team_19_Mayank_Negi_3_D_visualiser_8eb808fb2c.png"
   },
   {
-    id: 's20',
-    name: 'Pooja Hegde',
-    role: 'Admin Lead',
-    tagline: 'Facilitating the studio’s creative operations.',
-    image: 'https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?w=500&q=80'
+    "id": "team-20",
+    "name": "Karishma Singh",
+    "role": "Technical Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967142/Team_20_Karishma_Singh_Technical_Designer_189c8774a4.png"
   },
   {
-    id: 's21',
-    name: 'Samir Ghosh',
-    role: 'Civil Engineer',
-    tagline: 'Structural feasibility and site integrity.',
-    image: 'https://images.unsplash.com/photo-1506803682981-6e718a9dd3ee?w=500&q=80'
+    "id": "team-21",
+    "name": "Laxman Bindal",
+    "role": "Technical Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967143/Team_21_Laxman_Bindal_Technical_Designer_941f55c54f.png"
   },
   {
-    id: 's22',
-    name: 'Alia Bhatt',
-    role: 'Junior Designer',
-    tagline: 'Learning the language of DRAW through form.',
-    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80'
+    "id": "team-22",
+    "name": "Munish Kumar",
+    "role": "Interior Technical Designer",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967145/Team_22_Munish_Kumar_Interior_Technical_Designer_677366b65c.png"
   },
   {
-    id: 's23',
-    name: 'Ranbir Kapoor',
-    role: 'Site Supervisor',
-    tagline: 'Practical execution on the studio floor.',
-    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80'
+    "id": "team-23",
+    "name": "Ashish Shukla",
+    "role": "Executive Assistant",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967147/Team_23_Ashish_Shukla_Executive_Assistant_2504b872ea.png"
   },
   {
-    id: 's24',
-    name: 'Deepika Padukone',
-    role: 'Interior Designer',
-    tagline: 'Harmonizing materiality with spatial flow.',
-    image: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=500&q=80'
+    "id": "team-24",
+    "name": "Nitin Sharma",
+    "role": "Accounts & Administration Executive",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967148/Team_24_Nitin_Sharma_Accounts_and_Administration_Executive_43bb7296b1.png"
+  },
+  {
+    "id": "team-25",
+    "name": "Raghav",
+    "role": "Material Library Executive",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967149/Team_25_Raghav_Material_Library_Executive_ef5ddcb716.png"
+  },
+  {
+    "id": "team-26",
+    "name": "Rimpy Bhardwaj",
+    "role": "HR & Administration",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967150/Team_26_Rimpy_Bhardwaj_HR_and_Administration_a8ed577853.png"
+  },
+  {
+    "id": "team-27",
+    "name": "Ravindra Mishra",
+    "role": "Office Executive",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967151/Team_27_Ravindra_Mishra_Office_Executive_294d326cf5.png"
+  },
+  {
+    "id": "team-28",
+    "name": "Ethrense",
+    "role": "Brew Master",
+    "tagline": "",
+    "image": "https://res.cloudinary.com/ydqmmgu6/image/upload/v1791967153/Team_28_Ethrense_Brew_Master_49c0ec8c73.png"
   }
 ];

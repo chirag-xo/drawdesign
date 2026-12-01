@@ -1,5 +1,3 @@
-'use client';
-
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import RevealStagger from '@/components/animations/RevealStagger';
 import OurJourney from '@/components/about/OurJourney';
@@ -9,14 +7,28 @@ import TeamPhotoSection from '@/components/about/TeamPhotoSection';
 import LottiePlayer from '@/components/about/LottiePlayer';
 import styles from './about.module.css';
 import ImpactSection from '@/components/about/ImpactSection';
-
+import { getTeamMembers } from '@/lib/strapi';
+import { mapTeamMembersToMembers } from '@/lib/mappers/teamMapper';
+import { supportingTeam } from '@/data/supporting-team';
 
 import clarityData from '@/public/animations/clarity.json';
 import CubeData from '@/public/animations/Cube.json';
 import empathyData from '@/public/animations/empathy.json';
 import enduranceData from '@/public/animations/endurance.json';
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  let teamMembers = supportingTeam;
+
+  try {
+    const res = await getTeamMembers();
+    if (res?.data && res.data.length > 0) {
+      teamMembers = mapTeamMembersToMembers(res.data);
+    }
+  } catch {
+    // If Strapi endpoint is not created yet or fails, graceful fallback to static list
+    teamMembers = supportingTeam;
+  }
+
   return (
     <div className={styles.page}>
       {/* Manifesto Hero */}
@@ -34,9 +46,6 @@ export default function AboutPage() {
       <OurJourney />
 
       <ImpactSection />
-
-
-
 
       {/* Values */}
       <div className={styles.valuesSection}>
@@ -82,8 +91,9 @@ export default function AboutPage() {
       <FounderSection />
 
       {/* Supporting Team */}
-      <SupportingTeam />
+      <SupportingTeam members={teamMembers} />
 
     </div>
   );
 }
+

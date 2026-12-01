@@ -71,6 +71,7 @@ export default function HeroSection() {
               alt={`Project Showcase ${index + 1}`}
               fill
               priority
+              quality={90}
               className={styles.heroImage}
               sizes="100vw"
             />

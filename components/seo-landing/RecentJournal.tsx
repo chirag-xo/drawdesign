@@ -3,15 +3,16 @@
 import React from 'react';
 import Link from 'next/link';
 import AnimatedHeading from '@/components/animations/AnimatedHeading';
-import { journalPosts } from '@/data/journal';
+import { JournalPost } from '@/types/journal';
 import JournalCard from '@/components/journal/JournalCard';
 import styles from '@/components/journal/Journal.module.css';
 
-const RecentJournal: React.FC = () => {
-  // Get top 3 most recent blogs
-  const recentPosts = [...journalPosts]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3);
+interface RecentJournalProps {
+  posts: JournalPost[];
+}
+
+const RecentJournal: React.FC<RecentJournalProps> = ({ posts }) => {
+  const recentPosts = posts.slice(0, 3);
 
   return (
     <section 

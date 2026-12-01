@@ -9,6 +9,7 @@ import AnimatedHeading from '@/components/animations/AnimatedHeading';
 import ImageReveal from '@/components/animations/ImageReveal';
 import type { Project } from '@/types/project';
 import { ProjectTransition, ProjectTransitionRef } from '@/components/projects/ProjectTransition';
+import ProjectGallerySlider from '@/components/projects/ProjectGallerySlider';
 import styles from '@/app/projects/[slug]/case-study.module.css';
 
 interface Props {
@@ -72,6 +73,7 @@ export default function ProjectCaseStudyClient({ project, nextProject }: Props) 
               fill
               style={{ objectFit: 'cover' }}
               priority
+              quality={90}
               sizes="100vw"
             />
           </ImageReveal>
@@ -134,24 +136,16 @@ export default function ProjectCaseStudyClient({ project, nextProject }: Props) 
         </div>
       </div>
 
-      {/* Gallery Grid */}
-      {project.gallery && project.gallery.length > 0 && (
-        <div className={styles.imageGrid}>
-          {project.gallery.map((img, i) => (
-            <ImageReveal 
-              key={i} 
-              className={`${styles.narrativeImage} ${i % 3 === 0 ? styles.wide : ''}`}
-            >
-              <Image
-                src={img}
-                alt={`${project.title} — view ${i + 1}`}
-                fill
-                style={{ objectFit: 'cover' }}
-                sizes="(max-width: 900px) 100vw, 66vw"
-              />
-            </ImageReveal>
-          ))}
-        </div>
+      {/* Unified Project Gallery Slider */}
+      {((project.gallery && project.gallery.length > 0) || project.img) && (
+        <ProjectGallerySlider
+          images={
+            project.gallery && project.gallery.length > 0
+              ? project.gallery
+              : [project.img]
+          }
+          projectTitle={project.title}
+        />
       )}
 
       {/* Narrative Section 2: The Solution */}
@@ -166,20 +160,7 @@ export default function ProjectCaseStudyClient({ project, nextProject }: Props) 
         </div>
       )}
 
-      {/* Optional: Materials & Textures Section */}
-      <div className={styles.materials}>
-        <div className={styles.sectionInner}>
-           <p className={`text-eyebrow ${styles.sectionLabel}`}>Materials & Textures</p>
-           <div className={styles.materialGrid}>
-              {['Natural Stone', 'Brushed Brass', 'Smoked Oak', 'Textured Plaster'].map((m, i) => (
-                <div key={m} className={styles.materialItem}>
-                  <div className={styles.materialSwatch} style={{ background: i % 2 === 0 ? '#E5E4E2' : '#C4A484' }} />
-                  <span className={styles.materialName}>{m}</span>
-                </div>
-              ))}
-           </div>
-        </div>
-      </div>
+
 
       {/* Next project Transition */}
       <div 
@@ -194,6 +175,7 @@ export default function ProjectCaseStudyClient({ project, nextProject }: Props) 
               alt={nextProject.title}
               fill
               style={{ objectFit: 'cover' }}
+              loading="eager"
               sizes="100vw"
             />
           </ImageReveal>
