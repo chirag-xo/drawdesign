@@ -6,13 +6,13 @@
 .manifestoHero {
   position: relative;
   width: 100%;
-  height: 75vh;
+  height: clamp(320px, 55vh, 620px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: var(--space-2xl) var(--gutter) var(--space-sm);
+  padding: var(--space-xl) var(--gutter) var(--space-sm);
   overflow: hidden;
   background: #FFFFFF;
   

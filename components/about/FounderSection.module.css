@@ -11,7 +11,7 @@
 }
 
 .headingBlock {
-  margin-bottom: 100px;
+  margin-bottom: clamp(40px, 5vw, 72px);
   max-width: 800px;
 }
 
@@ -47,9 +47,8 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
-  min-height: 75vh;
-  gap: 64px;
-  margin-bottom: 140px;
+  gap: clamp(32px, 4vw, 64px);
+  margin-bottom: clamp(56px, 6vw, 96px);
 }
 
 .founderRow:last-child {
@@ -169,17 +168,16 @@
   }
 }
 
-/* Tablet: 768px–1024px */
-@media (min-width: 768px) and (max-width: 1024px) {
+/* Tablet: 641px–1180px (covers iPad Mini/Air/Pro 11 & 13, Surface Pro) */
+@media (min-width: 641px) and (max-width: 1180px) {
   .headingBlock {
-    margin-bottom: 72px;
+    margin-bottom: clamp(36px, 4.5vw, 56px);
   }
 
   .founderRow {
-    /* Tighten gap, reduce min height */
-    gap: 48px;
+    gap: clamp(28px, 4vw, 48px);
     min-height: unset;
-    margin-bottom: 96px;
+    margin-bottom: clamp(48px, 6vw, 72px);
   }
 
   /* Keep 12-col grid but shift proportions: image 6, text 6 */

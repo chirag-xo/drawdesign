@@ -107,8 +107,8 @@
   }
 }
 
-/* Tablet (641px–1024px): 3-col grid, touch-friendly overlay */
-@media (min-width: 641px) and (max-width: 1024px) {
+/* Tablet (641px–1180px): 3-col grid, touch-friendly overlay */
+@media (min-width: 641px) and (max-width: 1180px) {
   .teamGrid {
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(14px, 2vw, 20px);
